@@ -15,10 +15,6 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 
-.mega-menu-shell,
-.mega-menu-stage {
-  background: var(--menu-bg);
-}
 
 /* Interior pages */
 /* .site-header--compact {
@@ -108,6 +104,15 @@
   transform: translateY(-1px);
 }
 
+/* Ensure the hamburger stays legible over the gradient. */
+.site-header-mobile > button:first-child {
+  color: white;
+}
+
+.site-header-mobile > button:first-child:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
 /* Default/mobile */
 .logo-desktop {
   display: none;
@@ -119,7 +124,7 @@
   height: auto;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .site-header-primary,
   .site-header-actions {
     display: flex;
@@ -140,7 +145,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
   .site-header-inner {
     position: relative;
     height: 76px;
@@ -160,5 +165,6 @@
   .site-header-mobile {
     display: flex;
     align-items: center;
+    padding-left: 1rem;
   }
 }

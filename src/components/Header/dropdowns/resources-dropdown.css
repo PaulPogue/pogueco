@@ -1,222 +1,45 @@
-/* ============================
-   Resources mega menu
-============================ */
-
-.services-menu,
-.resources-menu {
-  display: grid;
-  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 2.2fr);
-  align-items: stretch;
-  gap: 3.5rem;
-
-  width: 100%;
-}
-
-/* ============================
-   Introductory column
-============================ */
-
-.resources-menu-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  padding: 1rem 0.75rem 1rem 0;
-}
-
-.resources-menu-eyebrow {
-  margin: 0 0 1rem;
-
-  color: #9fc3ff;
-  font-size: 0.75rem;
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.resources-menu-title {
-  max-width: 19rem;
-  margin: 0;
-
-  color: white;
-  font-size: clamp(1.55rem, 2vw, 2rem);
-  font-weight: 650;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-}
-
-.resources-menu-copy {
-  max-width: 19rem;
-  margin: 1.15rem 0 0;
-
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.resources-menu-all-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-
-  margin-top: auto;
-  padding-top: 1.5rem;
-
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 650;
-  text-decoration: none;
-
-  transition:
-    color 180ms ease,
-    gap 180ms ease;
-}
-
-/* .resources-menu-all-link:hover {
-  gap: 0.85rem;
-  color: #9fc3ff;
-} */
-
-.resources-menu-all-link:focus-visible {
-  outline: 2px solid rgba(159, 195, 255, 0.75);
-  outline-offset: 5px;
-  border-radius: 0.2rem;
-}
-
-.resources-menu-link-button {
-  width: fit-content;
-  padding: 0;
-  border: 0;
-
-  background: transparent;
-
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-/* ============================
-   Resource directory
-============================ */
-
-.services-menu-directory,
-.resources-menu-directory {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
-
-  column-gap: 5rem;
-  row-gap: 2rem;
-
-  width: 100%;
-  padding: 1rem 0;
-}
-
-/* ============================
-   Resource groups
-============================ */
-
+/* Each resource is its own destination. */
 .resources-menu-group {
   min-width: 0;
 }
 
-.services-menu-group-eyebrow,
-.resources-menu-group-eyebrow {
-  margin: 0 0 0.75rem;
-
-  color: #9fc3ff;
-  font-size: 0.75rem;
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.resources-menu-link-list {
+  display: grid;
+  gap: 0.6rem;
 }
-
-.resources-menu-group-title {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-
-  margin: 0 0 0.75rem;
-
-  color: white;
-  font-size: 1.2rem;
-  font-weight: 650;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-}
-
-/* ============================
-   Resource links
-============================ */
 
 .resources-menu-link {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.45rem;
   width: fit-content;
-
-  margin-bottom: 0.35rem;
-
-  color: rgba(255, 255, 255, 0.66);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--directory-muted);
+  font: inherit;
   font-size: 0.9rem;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.45;
+  text-align: left;
   text-decoration: none;
-
-  transition: color 180ms ease;
+  cursor: pointer;
+  transition: color var(--menu-transition);
 }
 
 .resources-menu-link::after {
   content: "→";
   display: inline-block;
-
-  font-size: 0.8rem;
-  line-height: 1;
-  opacity: 0.8;
-
-  transition: transform 180ms ease;
+  flex: 0 0 auto;
+  color: var(--directory-accent);
+  font-size: 0.85rem;
+  transition: transform var(--menu-transition);
 }
 
 .resources-menu-link:hover {
-  color: #9fc3ff;
+  color: var(--directory-accent);
 }
 
 .resources-menu-link:hover::after {
   transform: translateX(3px);
-}
-
-/* ============================
-   Responsive
-============================ */
-
-@media (max-width: 1100px) {
-  .resources-menu {
-    grid-template-columns: minmax(210px, 0.7fr) minmax(0, 2fr);
-    gap: 2.5rem;
-  }
-
-  .resources-menu-directory {
-    column-gap: 3rem;
-  }
-
-  .resources-menu-title {
-    font-size: 1.55rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .resources-menu {
-    grid-template-columns: 1fr;
-  }
-
-  .resources-menu-intro {
-    display: none;
-  }
-
-  .resources-menu-directory {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-  }
 }

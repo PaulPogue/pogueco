@@ -77,7 +77,7 @@
 }
 
 /* ============================
-   Apple-style attached menu
+   Full-width menu with inset directory
 ============================ */
 
 .mega-menu-shell {
@@ -90,6 +90,7 @@
 
   width: 100vw;
   height: var(--mega-menu-height);
+  max-height: calc(100dvh - var(--site-header-height));
   overflow: hidden;
 
   background-image: var(--home-surface-background);
@@ -121,7 +122,9 @@
 
 .mega-menu-inner {
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: inherit;
   width: 100%;
 }
 
@@ -131,8 +134,18 @@
   width: min(calc(100% - 3rem), var(--content-width));
   margin-inline: auto;
 
+  /* The shell retains the brand gradient; the directory is a light surface. */
+  --directory-ink: #14264a;
+  --directory-muted: #52647c;
+  --directory-accent: #1856aa;
+  --directory-tint: #f1f5fa;
+  --directory-border: #e1e8f1;
+  --directory-inset: 2.25rem;
+  --directory-intro-width: minmax(230px, 0.82fr);
+  --directory-grid: var(--directory-intro-width) minmax(0, 2.2fr);
+
   background: transparent;
-  color: white;
+  color: var(--directory-ink);
 }
 
 .mega-menu-panel {
@@ -141,7 +154,7 @@
   left: 0;
   width: 100%;
 
-  padding: 2.75rem 0 3rem;
+  padding: 0.8rem 0 1.5rem;
 
   opacity: 0;
   visibility: hidden;
@@ -171,96 +184,98 @@
 }
 
 /* ============================
-   Menu grids
+   Shared directory surface
 ============================ */
 
-.mega-menu-grid {
+.services-menu,
+.resources-menu {
   display: grid;
-  align-items: start;
-  gap: 4rem;
+  grid-template-columns: var(--directory-grid);
+  width: 100%;
+  align-items: stretch;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--directory-border);
+  border-radius: 1rem;
+  box-shadow: 0 9px 28px rgba(1, 9, 74, 0.13);
 }
 
-.mega-menu-grid--services {
-  grid-template-columns: 1.25fr 1fr 1fr;
+.services-menu-intro,
+.resources-menu-intro {
+  padding: var(--directory-inset);
+  background: var(--directory-tint);
+  border-right: 1px solid var(--directory-border);
 }
 
-.mega-menu-grid--resources {
-  grid-template-columns: 1.15fr 1fr 1fr 1fr;
-}
-
-.mega-menu-feature,
-.mega-menu-column {
-  display: grid;
-  align-content: start;
-  gap: 0.7rem;
-}
-
-.mega-menu-eyebrow,
-.mega-menu-column-title {
-  margin: 0 0 0.45rem;
-
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
-}
-
-.mega-menu-primary-link {
-  width: fit-content;
-
-  color: white;
-  font-size: 1.35rem;
+.services-menu-eyebrow,
+.resources-menu-eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--directory-accent);
+  font-size: 0.73rem;
   font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  text-decoration: none;
-
-  transition:
-    color var(--menu-transition),
-    transform var(--menu-transition);
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.mega-menu-primary-link:hover {
-  color: #9fc3ff;
-  transform: translateX(3px);
+.services-menu-heading,
+.resources-menu-title {
+  max-width: 18rem;
+  margin: 0;
+  color: var(--directory-ink);
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  font-weight: 650;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
 }
 
-.mega-menu-column a,
-.mega-menu-text-button {
-  width: fit-content;
-
-  padding: 0;
-  border: 0;
-
-  background: transparent;
-  color: rgba(255, 255, 255, 0.88);
-
-  font: inherit;
+.services-menu-intro-copy,
+.resources-menu-copy {
+  max-width: 19rem;
+  margin: 1rem 0 0;
+  color: var(--directory-muted);
   font-size: 0.9rem;
-  font-weight: 550;
-  line-height: 1.45;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-
-  transition:
-    color var(--menu-transition),
-    transform var(--menu-transition);
+  line-height: 1.65;
 }
 
-.mega-menu-column a:hover,
-.mega-menu-text-button:hover {
-  color: #9fc3ff;
-  transform: translateX(3px);
+.services-menu-directory,
+.resources-menu-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 1.75rem 3rem;
+  min-width: 0;
+  padding: var(--directory-inset);
 }
 
-.mega-menu-column a:focus-visible,
-.mega-menu-text-button:focus-visible,
-.mega-menu-primary-link:focus-visible {
-  outline: 2px solid rgba(159, 195, 255, 0.7);
+.services-menu-group-eyebrow,
+.resources-menu-group-eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--directory-accent);
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.services-menu-primary-link,
+.resources-menu-group-title {
+  margin: 0 0 0.7rem;
+  color: var(--directory-ink);
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.services-menu-group:focus-visible,
+.resources-menu-link:focus-visible,
+.state-tax-back:focus-visible,
+.state-tax-result-link:focus-visible {
+  outline: 2px solid var(--directory-accent);
   outline-offset: 4px;
-  border-radius: 0.15rem;
+  border-radius: 0.2rem;
 }
 
 /* ============================
@@ -292,20 +307,29 @@
 
   .mega-menu-stage {
     width: min(calc(100% - 2rem), var(--content-width));
+    --directory-inset: 1.5rem;
+    --directory-intro-width: minmax(195px, 0.8fr);
   }
 
-  .mega-menu-panel {
-    padding-block: 2.25rem 2.5rem;
-  }
-
-  .mega-menu-grid {
-    gap: 2rem;
+  .services-menu-directory,
+  .resources-menu-directory {
+    gap: 1.5rem 2rem;
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
   .main-menu-system,
   .main-menu {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-menu-shell,
+  .mega-menu-shell.is-open,
+  .mega-menu-panel,
+  .mega-menu-panel.is-active {
+    transition-duration: 0s;
+    transition-delay: 0s;
   }
 }
