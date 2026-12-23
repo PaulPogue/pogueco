@@ -1,12 +1,4 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Hero from "../components/Hero/Hero.astro";
-import ServiceCards from "../components/ServiceCards/ServiceCards.astro";
-import Transition from "../components/Transition/Transition.astro";
+import Home from "../components/Home.astro";
 ---
-
-<Layout headerVariant="hero">
-  <Hero />
-  <Transition />
-  <ServiceCards />
-</Layout>
+<Home {...Astro.props} />

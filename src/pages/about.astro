@@ -1,0 +1,46 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import art from "../assets/images/franklin-call.png";
+import { services } from "../data/navigation";
+---
+
+<Layout title="About the firm">
+  <div class="guide about">
+    <div>
+      <small>Greenville, Kentucky</small><h1>Pogue &amp; Company CPAs</h1>
+      <p>
+        Our office works with individuals and businesses on accounting, tax
+        returns and payroll. If you have a question about a return, your books
+        or a payroll setup, call <a href="tel:+12703389290">(270) 338-9290</a>.
+      </p>
+      <a class="book-link" href="/contact">Contact the office →</a>
+    </div>
+    <Image
+      width={900}
+      src={art}
+      alt="Benjamin Franklin on a video call with a quill by his laptop"
+      loading="eager"
+    />
+  </div>
+  <section class="guide">
+    <h2>How we can help</h2>
+    {
+      services.map(([title, copy, path]) => (
+        <a class="line" href={"/services/" + path}>
+          <>
+            <strong>{title} →</strong>
+            <span>{copy}</span>
+          </>
+        </a>
+      ))
+    }
+    <h2>Already a client?</h2><p>
+      Use the <a href="https://pogue.clientportal.com/#/login"
+        >Client Portal ↗</a
+      > to share documents. For an appointment, <a href="/bookings"
+        >open the scheduling calendar</a
+      >.
+    </p>
+  </section>
+</Layout>

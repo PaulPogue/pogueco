@@ -1,128 +1,44 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import "../../styles/services/payroll.css";
+import Practice from "../../components/Practice.astro";
+const page = {
+  lead: "We can set up the payroll system you run, connect it to QuickBooks Online or manage recurring payroll for your business.",
+  topics: [
+    [
+      "Payroll setup",
+      "Choose a payroll platform and connect it to your accounting system.",
+      "setup",
+    ],
+    [
+      "Full-service payroll",
+      "Payroll processing, payroll tax filings and year-end reporting.",
+      "processing",
+    ],
+    [
+      "QuickBooks Online integration",
+      "Review account mapping and journal entries to reconcile payroll with your books.",
+      "integration",
+    ],
+    [
+      "Ongoing coordination",
+      "Resolve differences between provider reports, payroll entries and bank transactions.",
+      "support",
+    ],
+  ],
+  questions: [
+    [
+      "Do you run payroll for clients?",
+      "Yes. We can manage recurring payroll or help your staff run payroll in your existing system.",
+    ],
+    [
+      "Can you help connect payroll to QuickBooks?",
+      "Yes. We review the integration and account mapping so payroll activity is recorded properly.",
+    ],
+    [
+      "Can you help if the current setup is wrong?",
+      "Yes. We can review the payroll reports, accounting entries, and provider settings to identify where the process is breaking down.",
+    ],
+  ],
+};
 ---
 
-<Layout>
-  <main class="service-page payroll-page">
-    <section class="service-page-hero">
-      <div class="service-page-shell">
-        <p class="service-page-eyebrow">payroll</p>
-        <h1>The right platform, properly connected.</h1>
-        <p class="service-page-lead">
-          We help clients select, configure, and connect payroll systems so
-          payroll information flows correctly into the accounting and tax
-          process.
-        </p>
-      </div>
-    </section>
-
-    <section class="service-page-intro">
-      <div class="service-page-shell service-page-two-column">
-        <div>
-          <p class="service-page-kicker">How we help</p>
-          <h2>Payroll support without forcing one system</h2>
-        </div>
-        <p>
-          Payroll solutions have improved, but choosing the right approach still
-          matters. Some businesses prefer to manage payroll using a modern
-          platform, while others benefit from a fully managed payroll solution.
-          We help clients determine the best fit and ensure payroll integrates
-          correctly with the accounting and tax process.
-        </p>
-      </div>
-    </section>
-
-    <section class="service-page-offerings">
-      <div class="service-page-shell">
-        <div class="service-page-section-heading">
-          <p class="service-page-kicker">Services</p>
-          <h2>Support built around what you need.</h2>
-        </div>
-        <div class="service-page-grid">
-          <article class="service-page-offering">
-            <h3>Configuration & Setup</h3>
-            <p>
-              We help you choose the right payroll platform, configure it
-              correctly, and connect it to your accounting system so payroll
-              starts on the right foundation.
-            </p>
-          </article>
-          <article class="service-page-offering">
-            <h3>Full-Service Payroll</h3>
-            <p>
-              Prefer to outsource payroll? We offer a fully managed payroll
-              solution that handles payroll processing, tax filings, and
-              year-end reporting while keeping your accounting records accurate.
-            </p>
-          </article>
-          <article class="service-page-offering">
-            <h3>QuickBooks Online integration</h3>
-            <p>
-              Payroll should flow seamlessly into your books. We review account
-              mapping, payroll journal entries, and integrations so financial
-              reporting stays accurate.
-            </p>
-          </article>
-          <article class="service-page-offering">
-            <h3>Ongoing coordination</h3>
-            <p>
-              Payroll needs change as your business grows. We remain available
-              to answer questions, resolve issues, and help you adapt your
-              payroll solution over time.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-page-questions">
-      <div class="service-page-shell service-page-two-column">
-        <div>
-          <p class="service-page-kicker">Common questions</p>
-          <h2>Start with the question in front of you.</h2>
-        </div>
-        <div class="service-page-question-list">
-          <article class="service-page-question">
-            <h3>Do you run payroll for clients?</h3>
-            <p>
-              We help businesses choose the payroll solution that best fits
-              their needs. For some clients, that means configuring and
-              supporting a payroll platform they manage internally. For others,
-              we offer a full-service payroll solution that handles the
-              recurring payroll process.
-            </p>
-          </article>
-          <article class="service-page-question">
-            <h3>Can you help connect payroll to QuickBooks?</h3>
-            <p>
-              Yes. We review the integration and account mapping so payroll
-              activity is recorded properly.
-            </p>
-          </article>
-          <article class="service-page-question">
-            <h3>Can you help if the current setup is wrong?</h3>
-            <p>
-              Yes. We can review the payroll reports, accounting entries, and
-              provider settings to identify where the process is breaking down.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="service-page-cta">
-      <div class="service-page-shell service-page-cta-inner">
-        <div>
-          <p class="service-page-kicker">Let's talk</p>
-          <h2>Need help with payroll?</h2>
-          <p>
-            Tell us what you are working through. We will help you determine the
-            next practical step.
-          </p>
-        </div>
-        <a href="/contact">Contact Us</a>
-      </div>
-    </section>
-  </main>
-</Layout>
+<Practice {...page} title="Payroll" />

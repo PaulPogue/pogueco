@@ -4,24 +4,21 @@ import ContactForm from "../components/ContactForm";
 import "./contact.css";
 ---
 
-<Layout>
-  <main class="contact-page">
+<Layout title="Contact">
+  <div class="contact-page">
     <div class="contact-layout">
       <section class="contact-intro">
         <p class="contact-eyebrow">Contact</p>
 
         <h1 class="contact-title">
-          Let's start a <br />
-          conversation.
+          Contact our office
         </h1>
 
         <p class="contact-lead">
-          Whether you're looking for a new accounting firm, have questions about
-          tax planning, or simply want to learn more about our services, we'd be
-          glad to hear from you.
+          Use this form for general questions. Please leave out Social Security numbers, tax documents and account details.
         </p>
 
-        <div class="contact-details">
+        <a class="booking-link" href="/bookings">Schedule an appointment →</a><div class="contact-details">
           <div class="contact-detail">
             <h2>Office</h2>
             <p>
@@ -68,5 +65,5 @@ import "./contact.css";
         <ContactForm client:load />
       </section>
     </div>
-  </main>
+  </div>
 </Layout>

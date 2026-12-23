@@ -13,12 +13,9 @@ const MainMenu = () => {
   const [displayedMenu, setDisplayedMenu] = useState("Services");
   const [pageBlurred, setPageBlurred] = useState(false);
   const [menuVisualOpen, setMenuVisualOpen] = useState(false);
-  const [menuHeight, setMenuHeight] = useState(0);
-  const stageRef = useRef(null);
 
   const leaveTimer = useRef(null);
   const closeTimer = useRef(null);
-  const panelRef = useRef(null);
 
   const cancelLeave = () => {
     if (leaveTimer.current !== null) {
@@ -96,25 +93,6 @@ const MainMenu = () => {
   }, [pageBlurred, menuVisualOpen]);
 
   useEffect(() => {
-    if (!activeMenu || !panelRef.current) {
-      return;
-    }
-
-    const updateHeight = () => {
-      setMenuHeight(panelRef.current.scrollHeight);
-    };
-
-    updateHeight();
-
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(panelRef.current);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [activeMenu, displayedMenu]);
-
-  useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         closeMenu();
@@ -138,18 +116,6 @@ const MainMenu = () => {
       document.body.classList.remove("menu-is-open");
     };
   }, []);
-
-  useEffect(() => {
-    if (!activeMenu || !stageRef.current) return;
-
-    const activePanel = stageRef.current.querySelector(
-      ".mega-menu-panel.is-active",
-    );
-
-    if (!activePanel) return;
-
-    setMenuHeight(activePanel.scrollHeight);
-  }, [activeMenu, displayedMenu]);
 
   return (
     <div
@@ -183,16 +149,12 @@ const MainMenu = () => {
         className={`mega-menu-shell ${activeMenu ? "is-open" : ""} ${
           displayedMenu === "Services" ? "is-services" : "is-resources"
         }`}
-        style={{
-          "--mega-menu-height": activeMenu ? `${menuHeight}px` : "0px",
-        }}
         onMouseEnter={cancelLeave}
         onMouseLeave={scheduleClose}
       >
         <div className="mega-menu-inner">
           <div className="mega-menu-stage">
             <section
-              ref={panelRef}
               key={displayedMenu}
               className="mega-menu-panel is-active"
             >

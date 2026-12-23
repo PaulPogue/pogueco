@@ -1,0 +1,254 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import {
+  FiBookOpen,
+  FiSliders,
+  FiRefreshCw,
+  FiCalendar,
+  FiUser,
+  FiBriefcase,
+  FiPieChart,
+  FiMail,
+  FiSettings,
+  FiCreditCard,
+  FiLink,
+  FiUsers,
+  FiTrendingUp,
+  FiLayers,
+  FiMonitor,
+  FiCompass,
+} from "react-icons/fi";
+import desk from "../assets/images/lincoln-laptop.png";
+import machine from "../assets/images/tax-adding-machine.png";
+import phone from "../assets/images/washington-phone.png";
+import franklin from "../assets/images/franklin-headphones.png";
+const { title, lead, topics, questions } = Astro.props;
+const config = {
+  Accounting: [desk, FiBookOpen, FiSliders, FiRefreshCw, FiCalendar],
+  Tax: [machine, FiUser, FiBriefcase, FiPieChart, FiMail],
+  Payroll: [phone, FiSettings, FiCreditCard, FiLink, FiUsers],
+  Advisory: [franklin, FiTrendingUp, FiLayers, FiMonitor, FiCompass],
+} as const;
+interface Props {
+  title: keyof typeof config;
+  lead: string;
+  topics: string[][];
+  questions: string[][];
+}
+const [art, ...icons] = config[title];
+---
+
+<Layout title={title + " services"}>
+  <section class="practice">
+    <div class="mast">
+      <div class="frame">
+        <small>Services</small><h1>{title} services</h1><p>{lead}</p>
+      </div>
+    </div>
+    <div class="frame cards">
+      {
+        topics.map(([name, copy, anchor], i) => {
+          const SymbolIcon = icons[i];
+          return (
+            <article id={anchor}>
+              <>
+                <span>
+                  <SymbolIcon size={23} aria-hidden="true" />
+                </span>
+                <h2>{name}</h2>
+                <p>{copy}</p>
+              </>
+            </article>
+          );
+        })
+      }
+    </div>
+    <div class="frame questions">
+      <div>
+        <h2>{title} questions</h2><a href="/contact">Ask our office →</a>
+        <Image src={art} width={540} alt="" />
+      </div>
+      <div>
+        {
+          questions.map(([q, a]) => (
+            <details>
+              <>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .practice {
+    background: #041332;
+    color: white;
+  }
+  .frame {
+    width: min(1160px, 92%);
+    margin: auto;
+  }
+  .mast {
+    padding: 150px 0 106px;
+    background:
+      linear-gradient(transparent 50%, #041332),
+      repeating-linear-gradient(0deg, #89daff12 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(90deg, #89daff12 0 1px, transparent 1px 144px),
+      linear-gradient(115deg, #030833, #124990);
+  }
+  small {
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a2ddff;
+  }
+  h1,
+  h2 {
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.09;
+  }
+  h1 {
+    font-size: clamp(40px, 5vw, 72px);
+    margin: 14px 0 20px;
+  }
+  p {
+    color: #cfdef1;
+    line-height: 1.65;
+  }
+  .mast p {
+    font-size: clamp(17px, 1.6vw, 21px);
+    max-width: 65ch;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: -52px;
+  }
+  article {
+    padding: 26px 22px;
+    border-radius: 18px;
+    background: linear-gradient(140deg, #113461, #0a254b);
+    border: 1px solid #95cfff22;
+  }
+  article span {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(120deg, #79e8eb, #90adff);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: #06183e;
+  }
+  article h2 {
+    font-size: 21px;
+    margin: 22px 0 12px;
+  }
+  article p {
+    font-size: 15px;
+  }
+  .questions {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 6%;
+    padding-top: 86px;
+  }
+  .questions h2 {
+    font-size: clamp(30px, 3.2vw, 44px);
+    margin-bottom: 16px;
+  }
+  .questions a {
+    color: #93daff;
+    font-weight: 600;
+  }
+  .questions a:hover {
+    text-decoration: underline;
+  }
+  .questions img {
+    width: min(80%, 300px);
+    margin-top: 32px;
+    display: block;
+  }
+  .questions > div + div {
+    padding-bottom: 60px;
+  }
+  details {
+    border-bottom: 1px solid #29476b;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 23px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 18px;
+    font-weight: 550;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "+";
+    font-size: 25px;
+    color: #90deff;
+    font-weight: 400;
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  summary:hover,
+  details[open] summary {
+    color: #94e6ff;
+  }
+  details p {
+    padding: 0 20px 24px 0;
+  }
+  @media (max-width: 950px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .questions {
+      display: block;
+      padding-top: 46px;
+    }
+    .questions img {
+      width: 140px;
+      margin: 20px auto 0;
+    }
+    .mast {
+      padding-top: 114px;
+    }
+    .questions > div + div {
+      border-top: 1px solid #29476b;
+    }
+  }
+  @media (max-width: 540px) {
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    article {
+      padding: 20px;
+    }
+    article span {
+      float: left;
+      margin-right: 14px;
+    }
+    article h2 {
+      margin: 10px 0 18px;
+    }
+    article p {
+      clear: both;
+    }
+  }
+</style>

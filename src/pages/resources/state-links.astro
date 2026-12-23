@@ -1,0 +1,49 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { stateTaxLinks } from "../../data/stateTaxLinks";
+---
+
+<Layout title="State payments and refunds">
+  <section class="guide">
+    <small>Payments &amp; refunds</small><h1>State tax websites</h1>
+    <p>
+      Choose your state to find individual income tax payment and refund links.
+      Some agencies use one portal for both.
+    </p>
+    <label for="find-state">Filter by state or abbreviation</label>
+    <input type="search" id="find-state" placeholder="Kentucky or KY" />
+    <p id="no-states" hidden role="status">
+      No matching state. Check the spelling or clear the search.
+    </p>
+    {
+      stateTaxLinks.map((s) => (
+        <div class="line" data-state={s.state + " " + s.abbreviation}>
+          <>
+            <strong>{s.state}</strong>
+            <span>
+              {s.paymentUrl && <a href={s.paymentUrl}>Payments ↗</a>}{" "}
+              {s.refundUrl && <a href={s.refundUrl}>Refunds ↗</a>}
+              {!s.paymentUrl &&
+                !s.refundUrl &&
+                "No individual income tax links listed"}
+            </span>
+          </>
+        </div>
+      ))
+    }
+  </section></Layout
+>
+<script>
+  const field = document.querySelector<HTMLInputElement>("#find-state")!;
+  const rows = document.querySelectorAll<HTMLElement>("[data-state]");
+  field.addEventListener("input", () => {
+    let found = false;
+    for (const row of rows) {
+      row.hidden = !row.dataset
+        .state!.toLowerCase()
+        .includes(field.value.trim().toLowerCase());
+      if (!row.hidden) found = true;
+    }
+    document.getElementById("no-states")!.hidden = found;
+  });
+</script>

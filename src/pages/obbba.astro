@@ -1,190 +1,48 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout>
-  <section class="py-12">
-    <div class="mx-auto max-w-5xl px-4">
-      <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
-        <header class="flex flex-col gap-3">
-          <h1 class="text-4xl font-semibold tracking-tight text-slate-900">
-            OBBBA Tax Law Updates (2025–2026)
-          </h1>
-
-          <p class="text-base text-slate-600 leading-relaxed">
-            The <span class="font-semibold"
-              >One, Big, Beautiful Bill Act (OBBBA)</span
-            >, also known as the Working Families Tax Cut, was signed into law
-            on July 4, 2025, as <span class="font-semibold"
-              >Public Law 119-21</span
-            >.
-          </p>
-
-          <p class="text-base text-slate-600 leading-relaxed">
-            The Act makes several core Tax Cuts and Jobs Act provisions
-            permanent and introduces new deductions, credits, and structural
-            changes affecting both individuals and businesses.
-          </p>
-
-          <div class="flex flex-col gap-2 mt-2">
-            <p class="text-sm text-slate-500">
-              Source: <a
-                href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-blue-600 hover:underline"
-              >
-                IRS Newsroom – One, Big, Beautiful Bill provisions
-              </a> (Public Law 119-21)
-            </p>
-            <p class="text-sm text-slate-500">
-              Last Updated: February 16, 2026
-            </p>
-          </div>
-        </header>
-
-        <!-- Immediate Impact -->
-        <section class="mt-10 rounded-xl bg-slate-50 p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            Immediate Impact Summary
-          </h2>
-
-          <ul class="mt-4 list-disc pl-5 space-y-2 text-slate-700">
-            <li>
-              <span class="font-semibold">37% Top Bracket:</span> Permanently extended.
-            </li>
-            <li>
-              <span class="font-semibold">20% QBI Deduction:</span> Now permanent.
-            </li>
-            <li>
-              <span class="font-semibold">2025 Standard Deduction:</span> $15,750
-              (Single), $31,500 (Joint).
-            </li>
-            <li>
-              <span class="font-semibold">SALT Cap:</span> Increased to $40,000 for
-              2025 returns, with 30% phasedown beginning at $500,000 MAGI.
-            </li>
-            <li>
-              <span class="font-semibold">Child Tax Credit:</span> Permanently increased
-              to $2,200 per qualifying child.
-            </li>
-          </ul>
-        </section>
-
-        <!-- Individual & Family -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            Individual & Family Provisions
-          </h2>
-
-          <ul class="mt-4 space-y-3 text-slate-700">
-            <li>
-              <span class="font-semibold">Deduction for Overtime Income:</span>
-              Up to $12,500 per taxpayer ($25,000 combined for Married Filing Jointly)
-              for qualified overtime compensation. Phaseout begins at $150,000 MAGI
-              (Single) and $300,000 MAGI (Joint).
-            </li>
-
-            <li>
-              <span class="font-semibold">Deduction for Tip Income:</span>
-              Up to $25,000 per taxpayer for qualified tip income, subject to the
-              same MAGI phaseout thresholds.
-            </li>
-
-            <li>
-              <span class="font-semibold">Senior Bonus Deduction:</span>
-              Additional $6,000 deduction for taxpayers age 65+. Phases out between
-              $75,000–$175,000 MAGI (Single) and $150,000–$250,000 (Joint).
-            </li>
-
-            <li>
-              <span class="font-semibold">Vehicle Loan Interest Deduction:</span
-              >
-              Up to $10,000 annually for interest paid on qualifying U.S.-assembled
-              vehicles purchased after January 1, 2025.
-            </li>
-          </ul>
-        </section>
-
-        <!-- Business -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            Business & Investment Provisions
-          </h2>
-
-          <ul class="mt-4 list-disc pl-5 space-y-2 text-slate-700">
-            <li>
-              Permanent restoration of 100% bonus depreciation (property
-              acquired after January 19, 2025).
-            </li>
-            <li>
-              Permanent immediate expensing of domestic R&amp;D (Section 174).
-            </li>
-            <li>
-              1099-K reporting threshold maintained at $20,000 / 200
-              transactions.
-            </li>
-            <li>
-              Clean energy credits phased out (EV credit expired Sept. 30, 2025;
-              solar credits expire Dec. 31, 2025).
-            </li>
-          </ul>
-        </section>
-
-        <!-- 2026 Offsets -->
-        <section
-          class="mt-8 rounded-xl bg-[var(--firmLightBlue)]/20 p-6 ring-1 ring-amber-200"
-        >
-          <h2 class="text-xl font-semibold text-slate-900">
-            2026 Structural Changes & Offsets
-          </h2>
-
-          <ul class="mt-4 list-disc pl-5 space-y-2 text-slate-700">
-            <li>
-              <span class="font-semibold">2026 Standard Deduction:</span> $16,100
-              (Single), $32,200 (Joint).
-            </li>
-            <li>
-              Charitable deduction floor: Only donations exceeding 0.5% of AGI
-              deductible (itemizers).
-            </li>
-            <li>Itemized deduction benefit capped at 35% marginal value.</li>
-            <li>
-              New above-the-line charitable deduction for non-itemizers up to
-              $1,000 ($2,000 Joint).
-            </li>
-          </ul>
-        </section>
-
-        <!-- Disclaimer -->
-        <div class="mt-8 rounded-lg bg-slate-100 p-4 text-sm text-slate-600">
-          <p class="font-semibold mb-2">Disclaimer</p>
-          <p>
-            This information is provided for general educational purposes only
-            and should not be considered tax advice. Tax laws are complex and
-            your specific situation may differ. Please consult with a qualified
-            tax professional to understand how these changes apply to your
-            circumstances.
-          </p>
-        </div>
-
-        <!-- Call to Action -->
-        <div class="mt-8 text-center">
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">
-            Questions About How This Affects You?
-          </h3>
-          <p class="text-slate-600 mb-4">
-            Schedule a consultation to discuss how these tax law changes impact
-            your specific situation.
-          </p>
-          <a
-            href="/contact"
-            class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-medium"
-          >
-            Schedule a Consultation
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-</Layout>
+<Layout title="Federal tax law updates">
+  <section class="guide">
+    <small>Tax Center · Public Law 119-21</small>
+    <h1>Federal tax law updates</h1>
+    <p>
+      The IRS organizes guidance on the One Big Beautiful Bill Act by topic.
+      Check the tax year, eligibility rules and effective dates in each agency
+      publication.
+    </p>
+    <h2>Individuals and families</h2>
+    <a
+      class="line"
+      href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you"
+      >IRS · Qualified tips ↗</a
+    >
+    <a
+      class="line"
+      href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers"
+      >IRS · Overtime, vehicle loan interest, senior deductions and family
+      credits ↗</a
+    >
+    <a class="line" href="/resources/itemized-deductions"
+      >2026 itemized deductions and limits →</a
+    >
+    <a class="line" href="/resources/current-tax-facts"
+      >2026 standard deductions and tax brackets →</a
+    >
+    <h2>Businesses and investments</h2>
+    <p>
+      See the business section of the IRS overview for depreciation, research
+      expenses and reporting changes. Its energy section covers credits and
+      effective dates.
+    </p>
+    <a
+      class="line"
+      href="https://www.irs.gov/newsroom/working-families-tax-cuts"
+      >IRS · Working Families Tax Cuts ↗</a
+    >
+    <p>
+      For questions about your return, <a href="/contact">contact our office</a
+      >.
+    </p>
+  </section></Layout
+>

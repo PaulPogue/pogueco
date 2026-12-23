@@ -1,45 +1,496 @@
 ---
-import TopBar from "../components/TopBar.astro";
-import Header from "../components/Header/Header.astro";
-import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-
+import "../styles/interior.css";
+import { menus } from "../data/navigation";
+import Analytics from "../components/Analytics.astro";
+import Copyright from "../components/Copyright";
+import logo from "../assets/logos/logoColor.png";
+import { Image } from "astro:assets";
 interface Props {
-  headerVariant?: "hero" | "compact";
+  title?: string;
+  preview?: boolean;
+  home?: boolean;
 }
-
-const { headerVariant = "default" } = Astro.props;
+const { title, preview = false, home = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4TEZV5ERZE"
-    ></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-4TEZV5ERZE");
-    </script>
+    {import.meta.env.PROD && !preview && <Analytics />}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
-    <title>Pogue & Company CPAs</title>
+    <title>
+      {title ? title + " | Pogue & Company CPAs" : "Pogue & Company CPAs"}
+    </title>{preview && <meta name="robots" content="noindex" />}
   </head>
 
-  <body class="min-h-screen flex flex-col bg-site-base text-black">
-    <Header variant={headerVariant} />
-
-    <main class="flex-1 flex flex-col">
-      <slot />
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header data-site-header>
+      <a href="/" aria-label="Pogue and Company home"
+        ><span class="wordmark"
+          ><Image
+            src={logo}
+            width={600}
+            alt="Pogue & Company"
+            loading="eager"
+          /></span
+        ></a
+      >
+      <button aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+      <nav id="navigation" aria-label="Main">
+        {
+          menus.map(({ name, items }) => (
+            <details name="primary">
+              <summary>{name}</summary>
+              <div class="tray">
+                {items.map(([label, url, description]) => (
+                  <a href={url}>
+                    {label} {url.startsWith("https") ? "↗" : "→"}
+                    {description && <span>{description}</span>}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))
+        }
+        <a href="/about">About</a>
+        <a class="contact" href="/contact">Contact</a>
+      </nav>
+      <a class="portal" href="https://pogue.clientportal.com/#/login"
+        >Client Portal</a
+      >
+    </header>
+    <main id="top" class:list={[{ interior: !home }]}>
+      <div id="content" tabindex="-1"><slot /></div>
     </main>
-
-    <Footer />
+    <footer id="about">
+      <div class="wrap">
+        <div class="office">
+          <div>
+            <small>Greenville, Kentucky</small><h2>
+              Pogue &amp; Company CPAs PLLC
+            </h2><a class="officeButton" href="/contact">Contact our office →</a
+            >
+          </div>
+          <div>
+            <small>Office &amp; mail</small><address>
+              1254 US Highway 62 W<br />PO Box 1<br />Greenville, KY 42345
+            </address>
+          </div>
+          <div>
+            <small>Client assistance</small><a href="tel:+12703389290"
+              >(270) 338-9290</a
+            ><a href="mailto:info@pogue.cpa">info@pogue.cpa</a><a
+              href="https://pogue.clientportal.com/#/login">Client Portal ↗</a
+            >
+          </div>
+        </div>
+        <div class="end">
+          <Copyright /><a href="/privacy">Privacy Policy</a><a href="#top"
+            >Back to top ↑</a
+          >
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
+<script>
+  const header = document.querySelector("[data-site-header]")!;
+  const toggle = header.querySelector("button")!;
+  const groups = header.querySelectorAll("details");
+  function closeMenus() {
+    groups.forEach((g) => (g.open = false));
+    toggle.setAttribute("aria-expanded", "false");
+  }
+  let previousY = Math.max(0, window.scrollY);
+  function updateHeader() {
+    const y = Math.max(
+      0,
+      Math.min(
+        window.scrollY,
+        document.documentElement.scrollHeight - window.innerHeight,
+      ),
+    );
+    const delta = y - previousY;
+    if (y > 12 && Math.abs(delta) < 10) return;
+    previousY = y;
+    const hide = y > 24 && delta > 0;
+    if (
+      hide &&
+      header.contains(document.activeElement) &&
+      document.activeElement?.matches(":focus-visible")
+    )
+      return;
+    if (hide && toggle.getAttribute("aria-expanded") === "true") return;
+    if (hide) closeMenus();
+    header.classList.toggle("away", hide);
+  }
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  header.addEventListener("focusin", () => header.classList.remove("away"));
+  toggle.onclick = () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    closeMenus();
+    if (!open) toggle.setAttribute("aria-expanded", "true");
+  };
+  matchMedia("(max-width: 999px)").addEventListener("change", closeMenus);
+  groups.forEach((group) =>
+    group.addEventListener("toggle", () => {
+      if (group.open)
+        groups.forEach((other) => {
+          if (other !== group) other.open = false;
+        });
+    }),
+  );
+  document.addEventListener("click", (e) => {
+    if (
+      e.target instanceof Element &&
+      (!header.contains(e.target) || e.target.closest("a"))
+    )
+      closeMenus();
+  });
+  document.addEventListener("focusin", (e) => {
+    if (!header.contains(e.target as Node)) closeMenus();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const active = header.querySelector<HTMLElement>("details[open] summary");
+      if (active) {
+        active.focus();
+        active.closest("details")!.open = false;
+      } else if (toggle.getAttribute("aria-expanded") === "true") {
+        closeMenus();
+        toggle.focus();
+      }
+    }
+  });
+</script>
+<style>
+  body {
+    color: #102449;
+  }
+  .wrap,
+  header {
+    width: min(1160px, 92%);
+    margin: auto;
+  }
+  header.away {
+    transform: translateY(calc(-100% - 28px));
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    header {
+      transition:
+        transform 1050ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 750ms ease;
+    }
+  }
+  header {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    background: #f6fafff5;
+    border-radius: 50px;
+    padding: 10px 14px 10px 26px;
+    gap: 16px;
+    box-shadow: 0 6px 32px #00143926;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .wordmark {
+    display: block;
+    width: 130px;
+    aspect-ratio: 6100 / 2420;
+    overflow: hidden;
+  }
+  /* Keep the stacked lettering above the tagline and exclude the right margin. */
+  .wordmark :global(img) {
+    display: block;
+    max-width: none;
+    width: 122.95%;
+    height: auto;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 28px);
+    flex: 1;
+    margin-left: 1vw;
+  }
+  button {
+    display: none;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 12px 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin: 0 2px 3px 8px;
+  }
+  details[open] summary:after {
+    transform: rotate(225deg);
+    margin-bottom: 0;
+  }
+  .tray {
+    display: grid;
+    position: absolute;
+    inset: calc(100% + 10px) 0 auto;
+    background: white;
+    padding: 18px;
+    border-radius: 22px;
+    grid-template-columns: repeat(3, 1fr);
+    box-shadow: 0 16px 50px #00133633;
+  }
+  details:last-of-type .tray {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tray a {
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 17px;
+  }
+  .tray span {
+    display: block;
+    font-weight: 400;
+    color: #52657f;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .tray a:hover {
+    background: #edf5ff;
+  }
+  .portal,
+  .contact {
+    padding: 11px 21px;
+    border: 1px solid #104399;
+    border-radius: 40px;
+    white-space: nowrap;
+  }
+  .contact {
+    margin-left: auto;
+  }
+  .portal {
+    background: #114aa9;
+    color: white;
+  }
+  .portal:hover,
+  .contact:hover {
+    background: #062b70;
+    color: white;
+  }
+  small {
+    display: block;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #1756b1;
+  }
+  .strip,
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 40px;
+    padding: 28px 0;
+    footer small {
+      margin-bottom: 12px;
+    }
+    footer {
+      background: #040e38;
+      color: white;
+    }
+    .office {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 36px;
+      padding: 60px 0;
+      line-height: 1.85;
+    }
+    .office h2 {
+      font-size: clamp(24px, 2.2vw, 32px);
+    }
+    .office small {
+      color: #92d5ff;
+    }
+    .office a {
+      display: block;
+    }
+    .office .officeButton {
+      margin-top: 20px;
+      color: #a4e4ff;
+      font-weight: 600;
+    }
+    address {
+      font-style: normal;
+    }
+    .end {
+      border-top: 1px solid #ffffff30;
+      color: #cbdcf5;
+      font-size: 14px;
+    }
+    .end a:last-child {
+      margin-left: auto;
+    }
+
+    details[open] summary,
+    nav > a:hover {
+      color: #1359b7;
+    }
+  }
+  [id] {
+    scroll-margin-top: 20px;
+  }
+  @media (max-width: 999px) {
+    button {
+      display: block;
+      margin-left: auto;
+      cursor: pointer;
+    }
+    nav {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      border-radius: 20px;
+      background: white;
+      padding: 18px;
+      margin: 0;
+      max-height: 72dvh;
+      overflow: auto;
+      box-shadow: 0 20px 44px #05153640;
+    }
+    button[aria-expanded="true"] + nav {
+      display: grid;
+      gap: 8px;
+    }
+    nav > a {
+      padding: 12px 0;
+    }
+    .contact {
+      margin: 0;
+      text-align: center;
+    }
+    .tray,
+    details:last-of-type .tray {
+      position: static;
+      grid-template-columns: 1fr;
+      background: #f1f6fc;
+      box-shadow: none;
+      padding: 6px;
+    }
+    .tray a {
+      font-size: 15px;
+      padding: 10px;
+    }
+  }
+  @media (max-width: 780px) {
+    header {
+      top: 10px;
+      padding: 8px 10px;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .wordmark {
+      width: min(27vw, 104px);
+    }
+    .portal {
+      padding: 9px 11px;
+    }
+  }
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: -6rem;
+    background: white;
+    padding: 12px;
+    z-index: 5000;
+  }
+  .skip:focus {
+    top: 5px;
+  }
+  header {
+    z-index: 1100;
+  }
+  header summary,
+  header nav > a:not(.contact) {
+    border-radius: 24px;
+    padding: 12px 9px;
+  }
+  header nav {
+    gap: clamp(2px, 1vw, 16px);
+    margin-left: 0;
+  }
+  header :focus-visible {
+    outline: 3px solid #3496ed;
+    outline-offset: 2px;
+  }
+  details[open] summary {
+    background: #d9e9fd;
+    color: #103f94;
+  }
+  @media (hover: hover) {
+    summary:hover,
+    nav > a:not(.contact):hover {
+      background: #e2edfc;
+      color: #104799;
+    }
+  }
+  .tray {
+    max-height: calc(100dvh - 125px);
+    overflow: auto;
+  }
+  button {
+    min-height: 44px;
+  }
+  footer h2 {
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  footer :global(.opacity-40) {
+    opacity: 0.85;
+  }
+  @media (max-width: 999px) {
+    .tray {
+      max-height: none;
+      overflow: visible;
+    }
+    nav {
+      overscroll-behavior: contain;
+    }
+  }
+  @media (max-width: 780px) {
+    .office {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .end {
+      flex-direction: column;
+      align-items: start;
+    }
+    .end a:last-child {
+      margin: 0;
+    }
+  }
+</style>

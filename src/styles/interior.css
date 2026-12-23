@@ -1,0 +1,202 @@
+.interior {
+  background: #f2f6fd;
+  color: #102449;
+  min-height: 70vh;
+}
+.interior #content {
+  display: flow-root;
+}
+.interior #content:not(:has(.practice)) {
+  padding-top: 136px;
+  padding-bottom: 72px;
+  background:
+    repeating-linear-gradient(0deg, #88e1ff14 0 1px, transparent 1px 34px)
+      top/100% 330px no-repeat,
+    repeating-linear-gradient(90deg, #88e1ff15 0 1px, transparent 1px 154px)
+      top/100% 330px no-repeat,
+    linear-gradient(125deg, #040831, #103e88 80%, #3077b1) top/100% 330px
+      no-repeat;
+}
+.interior
+  :is(.guide, .tax-facts, .filing-guide, .amortization-tool, .contact-page) {
+  width: min(1160px, 92%);
+  max-width: none;
+  margin-inline: auto;
+  border-radius: 26px;
+  background: white;
+  box-shadow: 0 16px 50px #081e4910;
+  padding: clamp(22px, 4vw, 54px);
+  overflow-wrap: anywhere;
+}
+.interior .contact-layout {
+  width: 100%;
+  padding: 0;
+  gap: 4%;
+  grid-template-columns: 0.9fr 1.1fr;
+}
+.interior .contact-form-card {
+  background: #f2f6fc;
+  box-shadow: none;
+}
+.interior .contact-layout > * {
+  min-width: 0;
+}
+.interior .contact-lead {
+  margin-bottom: 14px;
+}
+.interior .booking-link,
+.interior .guide a,
+.interior .tax-facts__notice a {
+  color: #134fa7;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.interior .guide a:hover {
+  color: #051a45;
+}
+.interior .guide h1,
+.interior
+  :is(.tax-facts, .filing-guide, .amortization-tool-header, .contact-page)
+  h1,
+.interior .py-12 header h1 {
+  font-size: clamp(34px, 4.6vw, 58px);
+  font-weight: 650;
+  letter-spacing: -0.048em;
+  line-height: 1.07;
+  color: #0b2050;
+}
+.guide small {
+  display: block;
+  color: #1855a4;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+.guide p {
+  font-size: 17px;
+  line-height: 1.72;
+  color: #435878;
+  margin: 18px 0;
+  max-width: 70ch;
+}
+.guide h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+.guide h2:not(:first-child) {
+  margin-top: 44px;
+}
+.guide .line:not([hidden]) {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.interior .guide .line {
+  padding: 20px 0;
+  border-top: 1px solid #dae5f5;
+  text-decoration: none;
+}
+.guide .line span {
+  font-weight: 400;
+  color: #435878;
+}
+.guide .line a + a {
+  margin-left: 20px;
+}
+.guide label {
+  display: block;
+  margin-top: 28px;
+  font-weight: 600;
+}
+.guide input {
+  width: min(100%, 450px);
+  border: 1px solid #859bc1;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0 26px;
+}
+.guide.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: end;
+  padding-bottom: 0;
+}
+.guide.about div {
+  padding-bottom: 44px;
+}
+.guide.about img {
+  width: 100%;
+}
+.guide + .guide {
+  margin-top: 26px;
+}
+.interior .py-12 {
+  padding: 0;
+}
+.interior .py-12 > div > div {
+  padding: clamp(18px, 4vw, 52px);
+  border-radius: 24px;
+}
+.interior
+  :is(.tax-facts__hero, .filing-guide__hero, .amortization-tool-header) {
+  border-bottom: 1px solid #d4e3f7;
+  padding-bottom: 25px;
+}
+.interior :is(.tax-facts__card, .filing-card) {
+  box-shadow: none;
+  border-color: #d8e4f5;
+}
+.interior
+  :is(.tax-facts, .filing-guide, .amortization-tool)
+  :is(section, div, article) {
+  min-width: 0;
+}
+.interior :is(.tax-facts, .filing-guide, .amortization-tool) table {
+  overflow-wrap: normal;
+}
+@media (max-width: 860px) {
+  .interior .contact-layout,
+  .guide.about {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .guide.about div {
+    padding-bottom: 0;
+  }
+  .guide.about img {
+    max-width: 440px;
+    margin: auto;
+  }
+  .interior :is(.tax-facts__hero, .filing-guide__hero) {
+    flex-direction: column;
+    align-items: start;
+  }
+  .interior :is(.tax-facts__meta, .filing-guide__meta) {
+    text-align: left;
+  }
+  .interior #content:not(:has(.practice)) {
+    padding-top: 96px;
+    padding-bottom: 40px;
+  }
+  .guide .line:not([hidden]) {
+    gap: 8px;
+    flex-direction: column;
+  }
+}
+@media (max-width: 500px) {
+  .interior :is(.tax-facts, .filing-guide, .amortization-tool, .contact-page) {
+    padding: 22px 14px;
+  }
+  .interior .contact-form-card {
+    padding: 18px;
+  }
+}

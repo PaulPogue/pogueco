@@ -1,29 +1,13 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { BiSolidError } from 'react-icons/bi';
+import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout>
-  <div
-    class="w-full max-w-3xl mx-auto bg-white/15 shadow-xl px-10 py-15 mt-5 rounded-lg"
-  >
-    <div class="text-center mx-auto">
-      <h1 class="text-4xl font-bold">404 - No page found</h1>
-      <BiSolidError size={75} color="yellow" className="mx-auto my-5" />
-      <p class="mt-4 text-lg font-light">
-        Oops! The page you're looking for doesn't exist.
-      </p>
-      <p class="mt-2 font-light">It might have been moved or deleted.</p>
-      <div class="mt-6 text-center flex justify-center">
-        <a href="/">
-          <button
-            type="button"
-            class="flex items-center whitespace-nowrap opacity-70 hover:opacity-100 bg-none border-1 ring ring-white hover:ring-offset-.5 font-medium rounded-lg text-sm px-5 py-2 text-center me-2 cursor-pointer"
-          >
-            Go Back Home
-          </button>
-        </a>
-      </div>
-    </div>
-  </div>
-</Layout>
+<Layout title="Page not found"
+  ><section class="guide">
+    <small>Error 404</small><h1>Page not found</h1><p>
+      Check the address or try one of these links.
+    </p><a href="/" class="line">Homepage →</a><a href="/#pay" class="line"
+      >Payment options →</a
+    ><a href="/contact" class="line">Contact our office →</a>
+  </section></Layout
+>

@@ -123,21 +123,19 @@ body {
   background-color: var(--firmBg);
 }
 
-/* ============================
-   Menu page blur
-============================ */
-
-/* ============================
-   Menu page blur
-============================ */
-
+/* Menu page blur */
 body::after {
   content: "";
   position: fixed;
-  inset: 0;
-
+  /* Keep the light page background behind the sticky header out of the blur. */
+  inset: var(--site-header-height) 0 0;
   z-index: 900;
 
+  /* Blur the backdrop without fading the edges of the page. */
+  /* Leave the first three blur radii clear at the header seam. */
+  mask-image: linear-gradient(to bottom, transparent 21px, black 44px);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
   background: rgba(1, 9, 74, 0.08);
 
   opacity: 0;
@@ -156,17 +154,6 @@ body.page-is-blurred::after {
   transition:
     opacity 320ms ease,
     visibility 0s linear 0s;
-}
-
-/* Blur the page itself, not the header/menu */
-main,
-footer {
-  transition: filter 320ms ease;
-}
-
-body.page-is-blurred main,
-body.page-is-blurred footer {
-  filter: blur(7px);
 }
 
 /* ============================

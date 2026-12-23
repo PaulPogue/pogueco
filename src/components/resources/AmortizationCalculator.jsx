@@ -613,10 +613,7 @@ export default function AmortizationCalculator() {
         <h1>Amortization Calculator</h1>
 
         <p>
-          Enter three of the four core loan values and leave one blank. The
-          calculator solves for the missing value, capitalizes any
-          deferred-period interest into the amortizing balance, and builds a
-          complete amortization schedule.
+          Enter any three loan values. Leave the fourth blank to calculate it and view your payment schedule. Interest from any deferral period is added to the starting balance.
         </p>
       </div>
 
