@@ -32,7 +32,7 @@ const resourceGroups = [
 
       {
         label: "Amortization Calculator",
-        href: "/resources/amortization",
+        href: "/amortization",
         external: false,
       },
     ],

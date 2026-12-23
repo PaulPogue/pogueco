@@ -1,3 +1,4 @@
+import { exportCsv, exportExcel } from "./amortization-export.js";
 import React, { useMemo, useState } from "react";
 import "./amortization-calculator.css";
 
@@ -46,7 +47,11 @@ const parseLocalDate = (value) => {
 
 const addMonths = (date, months) => {
   const next = new Date(date);
-  next.setMonth(next.getMonth() + months);
+  // Preserve month-end schedules and clamp other due dates in shorter months.
+  next.setMonth(date.getMonth() + 1, 0);
+  const isMonthEnd = date.getDate() === next.getDate();
+  next.setMonth(date.getMonth() + months + 1, 0);
+  if (!isMonthEnd) next.setDate(Math.min(date.getDate(), next.getDate()));
   return next;
 };
 
@@ -564,6 +569,19 @@ export default function AmortizationCalculator() {
     setSubmitted(false);
   };
 
+  const [exporting, setExporting] = useState(false);
+  const handleExcel = async () => {
+    setExporting(true);
+    try {
+      await exportExcel(schedule, solved);
+    } catch (error) {
+      console.error(error);
+      window.alert("Excel export failed. Please try again or download the CSV.");
+    } finally {
+      setExporting(false);
+    }
+  };
+
   const handleReset = () => {
     setForm({
       principal: "",
@@ -827,6 +845,12 @@ export default function AmortizationCalculator() {
 
           {solved && !solved.error && schedule && !schedule.error && (
             <div className="amortization-output-actions">
+              <button type="button" className="amortization-secondary-button" disabled={exporting} onClick={handleExcel}>
+                {exporting ? "Preparing Excel…" : "Export Excel"}
+              </button>
+              <button type="button" className="amortization-secondary-button" onClick={() => exportCsv(schedule)}>
+                Export CSV
+              </button>
               <button
                 type="button"
                 className="amortization-secondary-button"
@@ -850,14 +874,7 @@ export default function AmortizationCalculator() {
       {solved && !solved.error && schedule && !schedule.error && financing && (
         <div className="amortization-results">
           <div className="amortization-print-header">
-            <div>
-              <div className="amortization-print-firm">
-                Pogue & Company CPAs PLLC
-              </div>
-              <div className="amortization-print-title">
-                Amortization Schedule
-              </div>
-            </div>
+            <div className="amortization-print-title">Amortization Schedule</div>
 
             <div className="amortization-print-meta">
               Prepared {new Date().toLocaleDateString()}

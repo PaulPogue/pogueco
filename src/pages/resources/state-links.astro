@@ -21,8 +21,8 @@ import { stateTaxLinks } from "../../data/stateTaxLinks";
           <>
             <strong>{s.state}</strong>
             <span>
-              {s.paymentUrl && <a href={s.paymentUrl}>Payments ↗</a>}{" "}
-              {s.refundUrl && <a href={s.refundUrl}>Refunds ↗</a>}
+              {s.paymentUrl && <a href={s.paymentUrl} target="_blank" rel="noopener noreferrer">Payments ↗</a>}{" "}
+              {s.refundUrl && <a href={s.refundUrl} target="_blank" rel="noopener noreferrer">Refunds ↗</a>}
               {!s.paymentUrl &&
                 !s.refundUrl &&
                 "No individual income tax links listed"}

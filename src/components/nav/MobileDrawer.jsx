@@ -127,7 +127,7 @@ const MobileDrawer = () => {
                 IRS Withholding Calculator
               </MobileLink>
 
-              <MobileLink href="/resources/amortization" onClick={closeDrawer}>
+              <MobileLink href="/amortization" onClick={closeDrawer}>
                 Amortization Schedule Builder
               </MobileLink>
             </MobileGroup>

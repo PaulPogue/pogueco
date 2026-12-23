@@ -154,6 +154,7 @@
 }
 
 .amortization-actions {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -163,6 +164,7 @@
 
 .amortization-input-actions,
 .amortization-output-actions {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -488,6 +490,8 @@
     font-family: Arial, Helvetica, sans-serif;
   }
 
+  body > .skip,
+  [data-site-header],
   .site-header,
   footer,
   .amortization-form,
@@ -516,17 +520,10 @@
     border-bottom: 1px solid #222;
   }
 
-  .amortization-print-firm {
+  .amortization-print-title {
     font-size: 14pt;
     font-weight: 700;
     color: #111;
-  }
-
-  .amortization-print-title {
-    margin-top: 1px;
-    font-size: 9.5pt;
-    font-weight: 600;
-    color: #222;
   }
 
   .amortization-print-meta {

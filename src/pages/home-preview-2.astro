@@ -1,0 +1,747 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import logo from "../assets/logos/logoColor.png";
+import { Image } from "astro:assets";
+import Icon from "../components/Icons/Icon.astro";
+const account = "https://www.irs.gov/payments/online-account-for-individuals";
+const bank = "https://www.irs.gov/payments/direct-pay-with-bank-account";
+const cards =
+  "https://www.irs.gov/payments/pay-your-taxes-by-debit-or-credit-card";
+const services = [
+  [
+    "Accounting",
+    "Bookkeeping, reconciliations and financial statements.",
+    "Accounting",
+    "accounting",
+  ],
+  [
+    "Tax",
+    "Individual and business returns, tax planning and IRS notices.",
+    "Tax",
+    "tax",
+  ],
+  [
+    "Payroll",
+    "Payroll processing, tax filings and new employer setup.",
+    "payroll",
+    "payroll",
+  ],
+] as const;
+const menus = [
+  {
+    name: "Services",
+    items: services.map(([name, desc, path]) => [
+      name,
+      "/services/" + path,
+      desc,
+    ]),
+  },
+  {
+    name: "Tax Center",
+    items: [
+      ["2026 federal tax facts", "/resources/current-tax-facts"],
+      ["What’s new in 2027?", "#updates"],
+      ["Do I need to file?", "/resources/do-i-have-to-file"],
+      ["Should I itemize?", "/resources/itemized-deductions"],
+      [
+        "IRS withholding estimator",
+        "https://www.irs.gov/individuals/tax-withholding-estimator",
+      ],
+      ["Amortization calculator", "/resources/amortization"],
+    ],
+  },
+  {
+    name: "Payments & Refunds",
+    items: [
+      [
+        "IRS Individual Online Account",
+        account,
+        "Sign in or create an account",
+      ],
+      [
+        "Compare electronic payments",
+        "#pay",
+        "Bank transfers, cards and digital wallets",
+      ],
+      [
+        "Pay federal taxes",
+        "https://www.irs.gov/payments",
+        "Internal Revenue Service",
+      ],
+      [
+        "Pay Kentucky taxes",
+        "https://epayment.ky.gov/epay",
+        "Kentucky Department of Revenue",
+      ],
+      [
+        "Check federal refund",
+        "https://www.irs.gov/refunds",
+        "Internal Revenue Service",
+      ],
+      [
+        "Check Kentucky refund",
+        "https://refund.ky.gov/",
+        "Kentucky Department of Revenue",
+      ],
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    /><meta name="robots" content="noindex" /><title>
+      Pogue & Company CPAs | Floating navigation preview
+    </title></head
+  >
+  <body>
+    <header>
+      <a href="#top" aria-label="Pogue and Company home"
+        ><span class="wordmark"
+          ><Image
+            src={logo}
+            width={600}
+            alt="Pogue & Company"
+            loading="eager"
+          /></span
+        ></a
+      >
+      <button aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+      <nav id="navigation" aria-label="Main">
+        {
+          menus.map(({ name, items }) => (
+            <details name="primary">
+              <summary>{name}</summary>
+              <div class="tray">
+                {items.map(([label, url, description]) => (
+                  <a href={url}>
+                    {label} {url.startsWith("https") ? "↗" : "→"}
+                    {description && <span>{description}</span>}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))
+        }
+        <a href="#about">About</a>
+        <a class="contact" href="/contact">Contact</a>
+      </nav>
+      <a class="portal" href="https://pogue.clientportal.com/#/login"
+        >Client Portal</a
+      >
+    </header>
+    <main id="top">
+      <div class="sky">
+        <svg
+          viewBox="0 0 1400 700"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          >{
+            Array.from({ length: 35 }, (_, n) => (
+              <path
+                d={`M -20 ${480 + n * 6} C 580 ${780 + n * 7}, 770 ${-130 + n * 12}, 1440 ${15 + n * 6}`}
+              />
+            ))
+          }</svg
+        >
+        <div class="wrap intro">
+          <section>
+            <small>Greenville, Kentucky</small>
+            <h1>Accounting.<br />Tax. <em>Payroll.</em></h1>
+            <p>
+              Pogue &amp; Company CPAs provides accounting, tax and payroll
+              services for individuals and businesses.
+            </p>
+            <div class="actions">
+              <a href={account}>IRS Individual Online Account ↗</a><a
+                href="#pay">Pay without a paper check ↓</a
+              >
+            </div><p class="hint">
+              Sign in or create an account at IRS.gov to see your balance,
+              payments and tax records.
+            </p>
+          </section>
+          <section id="updates">
+            <h2>What’s new in 2027?</h2>
+            <a
+              href="https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2027-Standard-Deduction.aspx"
+            >
+              <small>Kentucky Department of Revenue</small><h3>
+                Kentucky standard deduction ↗
+              </h3>
+              <p>
+                Kentucky DOR reports a $110 increase, bringing the 2027 standard
+                deduction to $3,470.
+              </p></a
+            >
+            <a href="https://www.irs.gov/irb/2026-25_irb"
+              ><small>Internal Revenue Service</small><h3>
+                Health savings accounts ↗
+              </h3><p>
+                The IRS lists 2027 base HSA limits of $4,500 for self-only
+                coverage and $9,000 for family coverage.
+              </p></a
+            >
+          </section>
+        </div>
+        <div class="wrap quick">
+          <a href="/resources/current-tax-facts">2026 Tax Facts →</a>
+          <a href="#pay">Ways to pay ↓</a><a href="#refund">Check a refund ↓</a
+          ><a href="/resources/amortization">Amortization calculator →</a>
+        </div>
+      </div>
+      <section class="wrap" id="pay">
+        <small>Individual tax payments</small>
+        <h2>Pay without mailing a check</h2>
+        <div class="columns">
+          <a href={bank}
+            ><small>IRS Direct Pay</small><h3>Pay from your bank ↗</h3><p>
+              The IRS offers free bank payments for a federal balance due or
+              estimated taxes. No IRS account sign-in is required.
+            </p></a
+          >
+          <a href={cards}
+            ><small>IRS payment processors</small><h3>
+              Use a card or digital wallet ↗
+            </h3><p>
+              The IRS lists approved processors for debit cards, credit cards
+              and digital wallets. Compare processing fees before paying.
+            </p></a
+          >
+          <div class="kentucky">
+            <small>Kentucky Department of Revenue</small><h3>
+              <a href="https://epayment.ky.gov/EPAY"
+                >Pay through Kentucky ePay ↗</a
+              >
+            </h3><p>
+              Kentucky lists <a
+                href="https://revenue.ky.gov/Individual/Pages/Filing-Tips.aspx"
+                >bank and credit card options</a
+              > for tax bills. <a
+                href="https://revenue.ky.gov/Individual/Pages/Estimated-Individual-Income-Tax-Payments.aspx"
+                >Estimated income tax payments</a
+              > through ePay require a bank transfer (ACH).
+            </p>
+          </div>
+        </div>
+        <div id="refund">
+          <h3>Check refund status</h3><a href="https://www.irs.gov/refunds"
+            >Federal refund · IRS ↗</a
+          ><a href="https://refund.ky.gov/">Kentucky refund · KY DOR ↗</a>
+        </div>
+      </section><section class="wrap" id="services">
+        <h2>Our services</h2><div class="columns">
+          {
+            services.map(([title, copy, path, icon]) => (
+              <a href={"/services/" + path}>
+                <>
+                  <Icon icon={icon} class="size-7 text-blue-700" />
+                  <h3>{title} →</h3>
+                  <p>{copy}</p>
+                </>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+      <section id="about" class="wrap">
+        <small>About the firm</small><h2>Pogue &amp; Company CPAs PLLC</h2><p>
+          Our office is at 1254 US Highway 62 W in Greenville, Kentucky. For
+          questions about our services, call <a href="tel:+12703389290"
+            >(270) 338-9290</a
+          > or <a href="/contact">contact our office</a>.
+        </p>
+      </section>
+    </main><Footer />
+    <script>
+      const header = document.querySelector("header")!;
+      const toggle = header.querySelector("button")!;
+      const groups = header.querySelectorAll("details");
+      function closeMenus() {
+        groups.forEach((g) => (g.open = false));
+        toggle.setAttribute("aria-expanded", "false");
+      }
+      let previousY = Math.max(0, window.scrollY);
+      function updateHeader() {
+        const y = Math.max(
+          0,
+          Math.min(
+            window.scrollY,
+            document.documentElement.scrollHeight - window.innerHeight,
+          ),
+        );
+        const delta = y - previousY;
+        if (y > 12 && Math.abs(delta) < 10) return;
+        previousY = y;
+        const hide = y > 24 && delta > 0;
+        if (
+          hide &&
+          header.contains(document.activeElement) &&
+          document.activeElement?.matches(":focus-visible")
+        )
+          return;
+        if (hide) closeMenus();
+        header.classList.toggle("away", hide);
+      }
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      header.addEventListener("focusin", () => header.classList.remove("away"));
+      toggle.onclick = () => {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        closeMenus();
+        if (!open) toggle.setAttribute("aria-expanded", "true");
+      };
+      const desktop = matchMedia("(min-width: 1000px) and (hover:hover)");
+      groups.forEach((g) => {
+        let timer: number;
+        g.onmouseenter = () => {
+          clearTimeout(timer);
+          if (desktop.matches) g.open = true;
+        };
+        g.onmouseleave = () => {
+          if (desktop.matches)
+            timer = window.setTimeout(() => {
+              if (!g.contains(document.activeElement)) g.open = false;
+            }, 180);
+        };
+        g.querySelector("summary")!.onclick = (e) => {
+          if (desktop.matches && e.detail && g.open) e.preventDefault();
+        };
+      });
+      document.addEventListener("click", (e) => {
+        if (
+          e.target instanceof Element &&
+          (!header.contains(e.target) || e.target.closest("a"))
+        )
+          closeMenus();
+      });
+      document.addEventListener("focusin", (e) => {
+        if (!header.contains(e.target as Node)) closeMenus();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const active = header.querySelector<HTMLElement>(
+            "details[open] summary",
+          );
+          if (active) {
+            active.focus();
+            active.closest("details")!.open = false;
+          } else {
+            closeMenus();
+            toggle.focus();
+          }
+        }
+      });
+    </script>
+    <style>
+      body {
+        color: #102449;
+      }
+      .wrap,
+      header {
+        width: min(1160px, 92%);
+        margin: auto;
+      }
+      header.away {
+        transform: translateY(calc(-100% - 28px));
+        opacity: 0;
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        header {
+          transition:
+            transform 1050ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 750ms ease;
+        }
+      }
+      header {
+        position: fixed;
+        top: 20px;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        background: #f6fafff5;
+        border-radius: 50px;
+        padding: 10px 14px 10px 26px;
+        gap: 16px;
+        box-shadow: 0 6px 32px #00143926;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .wordmark {
+        display: block;
+        width: 130px;
+        aspect-ratio: 6100 / 2420;
+        overflow: hidden;
+      }
+      /* Keep the stacked lettering above the tagline and exclude the right margin. */
+      .wordmark :global(img) {
+        display: block;
+        max-width: none;
+        width: 122.95%;
+        height: auto;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 1.8vw, 28px);
+        flex: 1;
+        margin-left: 1vw;
+      }
+      button {
+        display: none;
+      }
+      summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 12px 0;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: rotate(45deg);
+        margin: 0 2px 3px 8px;
+      }
+      details[open] summary:after {
+        transform: rotate(225deg);
+        margin-bottom: 0;
+      }
+      .tray {
+        display: grid;
+        position: absolute;
+        inset: calc(100% + 10px) 0 auto;
+        background: white;
+        padding: 18px;
+        border-radius: 22px;
+        grid-template-columns: repeat(3, 1fr);
+        box-shadow: 0 16px 50px #00133633;
+      }
+      details:last-of-type .tray {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tray a {
+        padding: 18px;
+        border-radius: 12px;
+        font-size: 17px;
+      }
+      .tray span {
+        display: block;
+        font-weight: 400;
+        color: #52657f;
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .tray a:hover,
+      .quick a:hover {
+        background: #edf5ff;
+      }
+      .portal,
+      .contact {
+        padding: 11px 21px;
+        border: 1px solid #104399;
+        border-radius: 40px;
+        white-space: nowrap;
+      }
+      .contact {
+        margin-left: auto;
+      }
+      .portal {
+        background: #114aa9;
+        color: white;
+      }
+      .portal:hover,
+      .contact:hover {
+        background: #062b70;
+        color: white;
+      }
+      .sky {
+        position: relative;
+        background: var(--home-surface-background);
+        background-size: 100% 130%;
+        padding-top: 164px;
+      }
+      .sky svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: #88e1ff;
+        opacity: 0.14;
+        pointer-events: none;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: 1.07fr 1fr;
+        gap: 7%;
+        align-items: center;
+        position: relative;
+        padding-bottom: 68px;
+      }
+      .intro > section:first-child {
+        color: white;
+      }
+      small {
+        display: block;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: #1756b1;
+      }
+      .intro section:first-child small,
+      em {
+        color: #a0daff;
+        font-style: normal;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 650;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+      h1 {
+        font-size: clamp(44px, 5.6vw, 80px);
+        margin: 18px 0 24px;
+      }
+      h2 {
+        font-size: clamp(25px, 2.3vw, 34px);
+      }
+      h3 {
+        font-size: 20px;
+        margin: 10px 0;
+      }
+      p {
+        line-height: 1.6;
+        color: #485d78;
+      }
+      .intro section:first-child p {
+        font-size: 18px;
+        color: #edf6ff;
+        max-width: 42ch;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 24px 0 14px;
+        align-items: center;
+      }
+      .actions a {
+        font-weight: 600;
+        font-size: 15px;
+        padding: 12px 0;
+      }
+      .actions a:first-child {
+        background: #eaf5ff;
+        color: #0b327a;
+        border-radius: 28px;
+        padding: 14px 19px;
+      }
+      .actions a:hover,
+      #refund a:hover,
+      .kentucky a:hover {
+        text-decoration: underline;
+      }
+      .intro section:first-child p.hint {
+        font-size: 14px;
+        max-width: 54ch;
+      }
+      #pay > h2 {
+        margin-top: 10px;
+      }
+      #refund {
+        display: flex;
+        align-items: center;
+        gap: 12px 26px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+      }
+      #refund a,
+      .kentucky p a {
+        color: #104ba2;
+        font-weight: 550;
+      }
+      .kentucky p a {
+        text-decoration: underline;
+      }
+      #updates,
+      .quick {
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 16px 44px #01194e25;
+      }
+      #updates {
+        padding: 32px;
+      }
+      #updates a {
+        display: block;
+        padding-top: 22px;
+        font-size: 15px;
+      }
+      #updates a + a {
+        margin-top: 20px;
+        border-top: 1px solid #dde5f2;
+      }
+      a:hover h3,
+      summary:hover,
+      details[open] summary,
+      nav > a:hover {
+        color: #1359b7;
+      }
+      .quick {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        text-align: center;
+        overflow: hidden;
+      }
+      .quick a {
+        padding: 26px 4px;
+        font-weight: 600;
+        color: #114390;
+        border: 1px solid #edf2fa;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      #pay,
+      #services,
+      #about {
+        padding: 56px 0;
+        border-bottom: 1px solid #dae4ee;
+      }
+
+      #about a {
+        color: #1455aa;
+        font-weight: 550;
+      }
+
+      #about a:hover,
+      .actions a:hover {
+        text-decoration: underline;
+      }
+      .columns {
+        margin-top: 26px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .columns > a,
+      .kentucky {
+        background: #f2f6fc;
+        border-radius: 16px;
+        padding: 26px;
+      }
+      #about h2 {
+        margin: 12px 0;
+      }
+      #about p {
+        max-width: 68ch;
+      }
+      [id] {
+        scroll-margin-top: 20px;
+      }
+      @media (max-width: 999px) {
+        button {
+          display: block;
+          margin-left: auto;
+          cursor: pointer;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: calc(100% + 8px);
+          left: 0;
+          right: 0;
+          border-radius: 20px;
+          background: white;
+          padding: 18px;
+          margin: 0;
+          max-height: 72dvh;
+          overflow: auto;
+          box-shadow: 0 20px 44px #05153640;
+        }
+        button[aria-expanded="true"] + nav {
+          display: grid;
+          gap: 8px;
+        }
+        nav > a {
+          padding: 12px 0;
+        }
+        .contact {
+          margin: 0;
+          text-align: center;
+        }
+        .tray,
+        details:last-of-type .tray {
+          position: static;
+          grid-template-columns: 1fr;
+          background: #f1f6fc;
+          box-shadow: none;
+          padding: 6px;
+        }
+        .tray a {
+          font-size: 15px;
+          padding: 10px;
+        }
+      }
+      @media (max-width: 780px) {
+        .intro,
+        .columns,
+        .tasks {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .quick {
+          grid-template-columns: 1fr 1fr;
+          font-size: 14px;
+        }
+        .quick a {
+          padding: 18px 2px;
+        }
+        .sky {
+          padding-top: 118px;
+        }
+        .intro {
+          padding-bottom: 28px;
+        }
+        header {
+          top: 10px;
+          padding: 8px 10px;
+          gap: 10px;
+          font-size: 13px;
+        }
+        .wordmark {
+          width: min(27vw, 104px);
+        }
+        .portal {
+          padding: 9px 11px;
+        }
+        #updates {
+          padding: 22px;
+        }
+        #pay,
+        #services,
+        #about {
+          padding: 36px 0;
+        }
+      }
+    </style></body
+  >
+</html>

@@ -48,7 +48,7 @@ const { title, preview = false, home = false } = Astro.props;
               <summary>{name}</summary>
               <div class="tray">
                 {items.map(([label, url, description]) => (
-                  <a href={url}>
+                  <a href={url} {...(/^https?:\/\//i.test(url) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                     {label} {url.startsWith("https") ? "↗" : "→"}
                     {description && <span>{description}</span>}
                   </a>
@@ -61,7 +61,7 @@ const { title, preview = false, home = false } = Astro.props;
         <a class="contact" href="/contact">Contact</a>
       </nav>
       <a class="portal" href="https://pogue.clientportal.com/#/login"
-        >Client Portal</a
+         target="_blank" rel="noopener noreferrer">Client Portal</a
       >
     </header>
     <main id="top" class:list={[{ interior: !home }]}>
@@ -85,7 +85,7 @@ const { title, preview = false, home = false } = Astro.props;
             <small>Client assistance</small><a href="tel:+12703389290"
               >(270) 338-9290</a
             ><a href="mailto:info@pogue.cpa">info@pogue.cpa</a><a
-              href="https://pogue.clientportal.com/#/login">Client Portal ↗</a
+              href="https://pogue.clientportal.com/#/login" target="_blank" rel="noopener noreferrer">Client Portal ↗</a
             >
           </div>
         </div>

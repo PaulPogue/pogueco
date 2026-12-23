@@ -45,7 +45,6 @@ export const menus = [
         "IRS withholding estimator",
         "https://www.irs.gov/individuals/tax-withholding-estimator",
       ],
-      ["Amortization calculator", "/resources/amortization"],
     ],
   },
   {

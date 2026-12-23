@@ -28,7 +28,7 @@ import Layout from "../layouts/Layout.astro";
           for individuals and businesses.
         </p>
         <div class="actions">
-          <a href={account}>IRS Individual Online Account ↗</a><a
+          <a href={account} target="_blank" rel="noopener noreferrer">IRS Individual Online Account ↗</a><a
             href="/resources/payments">Explore electronic payment options →</a
           >
         </div><p class="hint">
@@ -54,35 +54,34 @@ import Layout from "../layouts/Layout.astro";
     </div>
     <div class="wrap quick">
       <a href="/resources/current-tax-facts">2026 Tax Facts →</a>
-      <a href="/resources/tax-updates">Tax updates →</a><a href="#refund"
-        >Check a refund ↓</a
-      ><a href="/resources/amortization">Amortization calculator →</a>
+      <a href="/resources/tax-updates">Tax updates →</a>
+      <a href="#refund">Check a refund ↓</a>
     </div>
   </div>
   <section id="pay" class="wrap spread">
     <div>
       <small>Individual tax payments</small><h2>Ways to pay online</h2>
       <a class="entry" href={bank}
-        ><strong>IRS Direct Pay ↗</strong><p>
+         target="_blank" rel="noopener noreferrer"><strong>IRS Direct Pay ↗</strong><p>
           Pay federal taxes from a bank account for free. No IRS sign-in
           required.
         </p></a
       >
       <a class="entry" href={cards}
-        ><strong>Federal card and digital wallet payments ↗</strong><p>
+         target="_blank" rel="noopener noreferrer"><strong>Federal card and digital wallet payments ↗</strong><p>
           Compare processing fees on the IRS website.
         </p></a
       >
       <div class="entry">
         <a href="https://epayment.ky.gov/EPAY"
-          ><strong>Kentucky ePay ↗</strong></a
+           target="_blank" rel="noopener noreferrer"><strong>Kentucky ePay ↗</strong></a
         ><p>
           Kentucky lists <a
             href="https://revenue.ky.gov/Individual/Pages/Filing-Tips.aspx"
-            >bank and card options</a
+             target="_blank" rel="noopener noreferrer">bank and card options</a
           > for bills. For <a
             href="https://revenue.ky.gov/Individual/Pages/Estimated-Individual-Income-Tax-Payments.aspx"
-            >estimated payments</a
+             target="_blank" rel="noopener noreferrer">estimated payments</a
           >, ePay accepts bank transfers only.
         </p>
       </div>
@@ -97,8 +96,8 @@ import Layout from "../layouts/Layout.astro";
   <section id="refund">
     <div class="wrap strip">
       <h3>Where’s my refund?</h3><a href="https://www.irs.gov/refunds"
-        >Federal refund · IRS ↗</a
-      ><a href="https://refund.ky.gov/">Kentucky refund · KY DOR ↗</a>
+         target="_blank" rel="noopener noreferrer">Federal refund · IRS ↗</a
+      ><a href="https://refund.ky.gov/" target="_blank" rel="noopener noreferrer">Kentucky refund · KY DOR ↗</a>
     </div>
   </section>
   <section class="news" id="updates">
@@ -416,7 +415,7 @@ import Layout from "../layouts/Layout.astro";
   .quick {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     text-align: center;
     overflow: hidden;
   }
@@ -438,11 +437,10 @@ import Layout from "../layouts/Layout.astro";
     }
 
     .quick {
-      grid-template-columns: 1fr 1fr;
       font-size: 14px;
     }
     .quick a {
-      padding: 18px 2px;
+      display: grid; align-items: center; text-wrap: balance; padding: 16px 5px;
     }
     .sky {
       padding-top: 118px;

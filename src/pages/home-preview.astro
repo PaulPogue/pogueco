@@ -1,0 +1,318 @@
+---
+import Layout from "../layouts/LegacyLayout.astro";
+import Icon from "../components/Icons/Icon.astro";
+import "../components/Hero/hero.css";
+const links = [
+  [
+    "KY DOR · Individual income tax",
+    "https://revenue.ky.gov/Individual/Individual-Income-Tax/Pages/default.aspx",
+  ],
+  [
+    "KY DOR · Payment options",
+    "https://revenue.ky.gov/Collections/Making-Payments/Pages/default.aspx",
+  ],
+  ["IRS · Make a federal tax payment", "https://www.irs.gov/payments"],
+  ["IRS · Check refund status", "https://www.irs.gov/refunds"],
+];
+const services = [
+  [
+    "accounting",
+    "Accounting",
+    "Bookkeeping, reconciliations and financial statements.",
+    "Accounting",
+  ],
+  [
+    "tax",
+    "Tax",
+    "Individual and business returns, planning and IRS notices.",
+    "Tax",
+  ],
+  [
+    "payroll",
+    "Payroll",
+    "Payroll processing, tax filings and new employer setup.",
+    "payroll",
+  ],
+  [
+    "advisory",
+    "Advisory",
+    "Cash flow forecasts, budgeting and business planning.",
+    "Advisory",
+  ],
+] as const;
+---
+
+<Layout headerVariant="hero">
+  <section class="hero">
+    <div class="wrap lead">
+      <div>
+        <small>Pogue &amp; Company CPAs</small>
+        <h1>Accounting and<br /><span>tax resources</span></h1>
+        <p>
+          Federal and Kentucky tax updates, payment options and refund
+          information from the IRS and the Kentucky Department of Revenue.
+        </p>
+        <a href="#updates">What’s new in 2027? <b>↓</b></a>
+      </div>
+      <nav aria-label="Common tax questions and tasks">
+        <small>Agency tools</small>
+        {
+          links.map(([name, href]) => (
+            <a href={href}>
+              {name}
+              <b aria-hidden="true">{href.startsWith("https") ? "↗" : "→"}</b>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+  <div class="paper">
+    <section id="updates" class="wrap update">
+      <small>Agency announcements</small><h2>What’s new in 2027?</h2>
+      <div class="stories">
+        <a
+          href="https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2027-Standard-Deduction.aspx"
+        >
+          <small>Kentucky Department of Revenue</small>
+          <h3>2027 Kentucky standard deduction</h3>
+          <p>
+            Kentucky DOR reports a standard deduction of $3,470 for 2027, up
+            $110 from 2026.
+          </p>
+          <strong>Read the Kentucky DOR announcement ↗</strong>
+        </a>
+        <a href="https://www.irs.gov/irb/2026-25_irb">
+          <small>Internal Revenue Service</small>
+          <h3>2027 health savings accounts</h3>
+          <p>
+            The IRS lists 2027 base HSA contribution limits of $4,500 for
+            self-only coverage and $9,000 for family coverage.
+          </p>
+          <strong>Read IRS Bulletin 2026-25 ↗</strong>
+        </a>
+      </div>
+    </section>
+    <section class="wrap directory">
+      <h2>Services by topic</h2>
+      <div class="gridlist">
+        {
+          services.map(([icon, name, desc, path]) => (
+            <a href={"/services/" + path}>
+              <>
+                <i>
+                  <Icon icon={icon} class="size-6" />
+                </i>
+                <div>
+                  <>
+                    <h3>{name}</h3>
+                    <p>{desc}</p>
+                  </>
+                </div>
+                <b>→</b>
+              </>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Layout>
+<style>
+  .wrap {
+    width: min(calc(100% - 3rem), var(--content-width));
+    margin: auto;
+  }
+  .lead,
+  .stories,
+  .gridlist {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    gap: 8%;
+  }
+  .lead {
+    color: white;
+    padding-block: clamp(3rem, 5vw, 5rem);
+  }
+  small {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #1955b3;
+  }
+  .lead > div small,
+  span {
+    color: #acd4ff;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.09;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 4.6vw, 4rem);
+    margin: 1rem 0 1.3rem;
+  }
+  p {
+    line-height: 1.65;
+    color: #455b78;
+    max-width: 51ch;
+  }
+  .lead > div p {
+    color: #e2edff;
+    font-size: 1.07rem;
+  }
+  a {
+    font-weight: 600;
+    color: #154fa6;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .lead > div a {
+    display: inline-flex;
+    gap: 0.8rem;
+    margin-top: 1.25rem;
+    align-items: center;
+  }
+  .lead > div a {
+    color: white;
+  }
+  b {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #2261bf;
+  }
+  .lead > div b {
+    color: #acd4ff;
+  }
+  nav {
+    border-radius: 1rem;
+    padding: 1.6rem 2rem;
+    background: white;
+  }
+  nav small {
+    margin-bottom: 0.6rem;
+  }
+  nav a,
+  .gridlist a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #12274b;
+    padding: 0.74rem 0;
+    gap: 1rem;
+  }
+  nav a + a,
+  .gridlist a {
+    border-top: 1px solid #dae4f1;
+  }
+  nav a:hover {
+    color: #185ec9;
+  }
+  .paper {
+    background: white;
+    color: #102650;
+  }
+  .update,
+  .directory {
+    padding-block: 3.5rem;
+    scroll-margin-top: 5rem;
+  }
+  h2 {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    margin: 0.7rem 0 1rem;
+  }
+  h3 {
+    font-size: 1.19rem;
+    letter-spacing: -0.022em;
+  }
+  i {
+    background: #eff5fd;
+  }
+  .stories {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 1.4rem;
+    margin-top: 1.7rem;
+  }
+  .stories a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.7rem;
+    background: #f2f6fc;
+    border-radius: 1rem;
+    text-decoration: none;
+  }
+  .stories h3 {
+    color: #102650;
+    font-size: 1.4rem;
+  }
+  .stories p {
+    font-weight: 400;
+  }
+  .stories strong {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-size: 0.91rem;
+  }
+  .stories a:hover strong {
+    text-decoration: underline;
+  }
+  .gridlist p {
+    font-size: 0.9rem;
+  }
+  .directory {
+    border-top: 1px solid #dae4f1;
+  }
+  .gridlist {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 5%;
+    margin-top: 2rem;
+  }
+  .gridlist a {
+    padding: 1.45rem 0;
+    font-weight: 400;
+  }
+  .gridlist p {
+    margin-top: 0.45rem;
+  }
+  .gridlist b {
+    margin-left: auto;
+  }
+  i {
+    color: #1654b6;
+    padding: 0.8rem;
+    border-radius: 0.75rem;
+  }
+  @media (max-width: 800px) {
+    .lead,
+    .stories,
+    .gridlist {
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+    .gridlist {
+      gap: 0;
+    }
+    .hero {
+      background-color: #123a8f;
+      background-size: 100% 1550px;
+    }
+    nav,
+    .stories a {
+      padding: 1.25rem;
+    }
+    .update,
+    .directory {
+      padding-block: 2rem;
+    }
+  }
+</style>
