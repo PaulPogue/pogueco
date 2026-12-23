@@ -305,57 +305,62 @@ const { title, preview = false, home = false } = Astro.props;
     text-transform: uppercase;
     color: #1756b1;
   }
-  .strip,
   .end {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 16px 40px;
     padding: 28px 0;
-    footer small {
-      margin-bottom: 12px;
-    }
-    footer {
-      background: #040e38;
-      color: white;
-    }
-    .office {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 36px;
-      padding: 60px 0;
-      line-height: 1.85;
-    }
-    .office h2 {
-      font-size: clamp(24px, 2.2vw, 32px);
-    }
-    .office small {
-      color: #92d5ff;
-    }
-    .office a {
-      display: block;
-    }
-    .office .officeButton {
-      margin-top: 20px;
-      color: #a4e4ff;
-      font-weight: 600;
-    }
-    address {
-      font-style: normal;
-    }
-    .end {
-      border-top: 1px solid #ffffff30;
-      color: #cbdcf5;
-      font-size: 14px;
-    }
-    .end a:last-child {
-      margin-left: auto;
-    }
+  }
+  footer small {
+    margin-bottom: 12px;
+  }
+  footer {
+    background: #040e38;
+    color: white;
+  }
+  .office {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 32px;
+    padding: 60px 0;
+    line-height: 1.65;
+  }
+  .office h2 {
+    font-size: clamp(24px, 2.2vw, 32px);
+  }
+  .office small {
+    color: #92d5ff;
+  }
+  .office a {
+    display: block;
+    width: fit-content;
+    padding: 5px 0;
+  }
+  footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .office .officeButton {
+    margin-top: 20px;
+    color: #a4e4ff;
+    font-weight: 600;
+  }
+  address {
+    font-style: normal;
+  }
+  .end {
+    border-top: 1px solid #ffffff30;
+    color: #cbdcf5;
+    font-size: 14px;
+  }
+  .end a:last-child {
+    margin-left: auto;
+  }
 
-    details[open] summary,
-    nav > a:hover {
-      color: #1359b7;
-    }
+  details[open] summary,
+  nav > a:hover {
+    color: #1359b7;
   }
   [id] {
     scroll-margin-top: 20px;
@@ -374,21 +379,44 @@ const { title, preview = false, home = false } = Astro.props;
       right: 0;
       border-radius: 20px;
       background: white;
-      padding: 18px;
+      padding: 12px;
       margin: 0;
-      max-height: 72dvh;
+      max-height: calc(100dvh - 116px - env(safe-area-inset-bottom));
       overflow: auto;
       box-shadow: 0 20px 44px #05153640;
     }
     button[aria-expanded="true"] + nav {
       display: grid;
-      gap: 8px;
+      gap: 4px;
     }
     nav > a {
       padding: 12px 0;
     }
+    header nav summary,
+    header nav > a:not(.contact),
+    .tray a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-size: 16px;
+    }
+    header nav summary {
+      justify-content: space-between;
+    }
+    .tray a {
+      display: block;
+      line-height: 1.5;
+    }
+    .tray a + a {
+      border-top: 1px solid #d8e4f4;
+      border-radius: 0;
+    }
+    .tray {
+      margin: 6px 0;
+    }
     .contact {
-      margin: 0;
+      margin: 6px 0 0;
       text-align: center;
     }
     .tray,
@@ -399,15 +427,11 @@ const { title, preview = false, home = false } = Astro.props;
       box-shadow: none;
       padding: 6px;
     }
-    .tray a {
-      font-size: 15px;
-      padding: 10px;
-    }
   }
   @media (max-width: 780px) {
     header {
       top: 10px;
-      padding: 8px 10px;
+      padding: 8px 10px 8px 16px;
       gap: 10px;
       font-size: 13px;
     }
@@ -470,6 +494,8 @@ const { title, preview = false, home = false } = Astro.props;
   }
   footer :global(.opacity-40) {
     opacity: 0.85;
+    padding-bottom: 0;
+    text-align: left;
   }
   @media (max-width: 999px) {
     .tray {
@@ -482,8 +508,9 @@ const { title, preview = false, home = false } = Astro.props;
   }
   @media (max-width: 780px) {
     .office {
+      padding: 36px 6px 26px;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 28px;
     }
     .end {
       flex-direction: column;
@@ -491,6 +518,35 @@ const { title, preview = false, home = false } = Astro.props;
     }
     .end a:last-child {
       margin: 0;
+    }
+  }
+  @media (max-width: 780px) {
+    .office a {
+      padding: 9px 0;
+    }
+    .office .officeButton {
+      margin-top: 6px;
+    }
+    .office small {
+      margin-bottom: 6px;
+    }
+    .end {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 22px 6px;
+      gap: 10px;
+    }
+    .end :global(.text-center) {
+      grid-column: 1/-1;
+      text-wrap: balance;
+    }
+    .end a {
+      padding: 10px 0;
+    }
+  }
+  @media (max-width: 999px) {
+    header nav > a:not(.contact) {
+      padding-inline: 14px;
     }
   }
 </style>

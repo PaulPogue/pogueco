@@ -1,0 +1,125 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { account, bank, cards } from "../../data/navigation";
+---
+
+<Layout title="Pay taxes online and set up IRS access">
+  <article class="guide handbook">
+    <small>Individual tax payments</small>
+    <h1>Pay taxes online</h1>
+    <p>
+      Just need to make a federal payment? You can use IRS Direct Pay without
+      setting up an online account.
+    </p>
+    <div class="jump">
+      <a href="#federal">Federal payments</a><a href="#kentucky"
+        >Kentucky payments</a
+      ><a href="#account">IRS sign-in help</a>
+    </div>
+    <section id="federal">
+      <small>Internal Revenue Service</small><h2>Pay from your bank account</h2>
+      <ol>
+        <li>
+          <b>Have your information ready.</b> Gather a previously filed federal return,
+          your bank routing and account numbers, and the amount you want to pay.
+        </li>
+        <li>
+          <b>Open IRS Direct Pay.</b> Select the individual payment option. Choose
+          the reason for payment and check the tax year. Paying a balance due and
+          making an estimated payment are different choices.
+        </li>
+        <li>
+          <b>Verify your identity.</b> Use the information from the return for the
+          year the IRS asks about. That year may differ from the year you’re paying.
+        </li>
+        <li>
+          <b>Review and submit.</b> Check the amount, bank details, date and tax
+          year. Save the confirmation number for your records.
+        </li>
+      </ol>
+      <a class="go" href={bank}>Open IRS Direct Pay ↗</a>
+      <p>
+        Direct Pay is free. If you prefer a card or digital wallet, <a
+          href={cards}>compare fees on the IRS website ↗</a
+        >.
+      </p>
+    </section>
+    <section id="kentucky">
+      <small>Kentucky Department of Revenue</small><h2>
+        Pay Kentucky income tax
+      </h2>
+      <p>
+        Kentucky uses its own payment system. Choose the payment type that
+        matches your bill or voucher. Kentucky’s <a
+          href="https://revenue.ky.gov/Individual/Pages/Estimated-Individual-Income-Tax-Payments.aspx"
+          >estimated payment instructions ↗</a
+        > specify an electronic bank transfer (ACH) for online estimated payments.
+      </p>
+      <a class="go" href="https://epayment.ky.gov/EPAY">Open Kentucky ePay ↗</a
+      >
+      <p>
+        <a href="/resources/state-links"
+          >Pay another state or check a refund →</a>
+      </p>
+    </section>
+    <section id="account">
+      <small>IRS Individual Online Account</small><h2>
+        Set up access with ID.me
+      </h2>
+      <p>
+        Your IRS account lets you review balances, past payments and tax
+        records. The IRS accepts ID.me and Login.gov. If you already have either
+        account, try signing in with it first.
+      </p>
+      <div class="note">
+        <b>Before you start</b><p>
+          Have a personal email address, a photo ID and a phone with a camera
+          handy. Enter personal information only on the official sign-in pages.
+          Keep your password and one-time codes private.
+        </p>
+      </div>
+      <ol>
+        <li>
+          <b>Start at IRS.gov.</b> Open the <a href={account}
+            >IRS Individual Online Account ↗</a
+          > and choose the sign-in or account creation option.
+        </li>
+        <li>
+          <b>Choose ID.me.</b> If you’re new to ID.me, create an account with your
+          personal email and a password. Follow the email confirmation prompts.
+        </li>
+        <li>
+          <b>Add a second sign-in step.</b> Choose a method you can use again, such
+          as a code sent to your phone if offered.
+        </li>
+        <li>
+          <b>Confirm your identity.</b> Follow the prompts to photograph your ID
+          and take a video selfie. If you need help, look for the option to meet
+          an ID.me agent on a video call.
+        </li>
+        <li>
+          <b>Return to the IRS.</b> Review the information ID.me asks to share with
+          the IRS. After approval, continue to your IRS account.
+        </li>
+      </ol>
+      <div class="note">
+        <h3>Prefer to see how it works?</h3><p>
+          <a href="https://www.youtube.com/watch?v=45M98nA08QY"
+            >▶ Watch ID.me’s video-call walkthrough ↗</a>
+        </p><p>
+          This video shows the assisted verification option. The screens may
+          look different today.
+        </p>
+      </div>
+      <p>
+        <a
+          href="https://help.id.me/hc/en-us/articles/9198013708439-Verify-your-identity-with-IDMe-Self-Service"
+          >ID.me photo and selfie instructions ↗</a>
+      </p>
+      <p>
+        <a href="https://www.irs.gov/help/creating-an-account-for-irsgov"
+          >IRS sign-in help and Login.gov options ↗</a>
+      </p>
+    </section>
+  </article></Layout
+>

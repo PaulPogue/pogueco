@@ -28,12 +28,13 @@ import Layout from "../layouts/Layout.astro";
           for individuals and businesses.
         </p>
         <div class="actions">
-          <a href={account}>IRS Individual Online Account ↗</a><a href="#pay"
-            >Explore electronic payment options ↓</a
+          <a href={account}>IRS Individual Online Account ↗</a><a
+            href="/resources/payments">Explore electronic payment options →</a
           >
         </div><p class="hint">
-          Sign in or create an account at IRS.gov to see your balance, payments
-          and tax records.
+          <a href="/resources/payments#account"
+            >Need help signing in? See the ID.me steps and video →</a
+          >
         </p>
       </section>
       <div
@@ -53,9 +54,9 @@ import Layout from "../layouts/Layout.astro";
     </div>
     <div class="wrap quick">
       <a href="/resources/current-tax-facts">2026 Tax Facts →</a>
-      <a href="#pay">Ways to pay ↓</a><a href="#refund">Check a refund ↓</a><a
-        href="/resources/amortization">Amortization calculator →</a
-      >
+      <a href="/resources/tax-updates">Tax updates →</a><a href="#refund"
+        >Check a refund ↓</a
+      ><a href="/resources/amortization">Amortization calculator →</a>
     </div>
   </div>
   <section id="pay" class="wrap spread">
@@ -103,30 +104,32 @@ import Layout from "../layouts/Layout.astro";
   <section class="news" id="updates">
     <div class="wrap spread">
       <div>
-        <small>Agency announcements</small><h2>What’s new in 2027?</h2><a
+        <small>Tax Center</small><h2>Tax updates</h2><a
           class="reference"
-          href="/resources/current-tax-facts">Looking for 2026 tax facts? →</a
-        >
+          href="/resources/tax-updates">All federal and Kentucky updates →</a>
       </div>
       <div>
         <a
           class="entry"
-          href="https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2027-Standard-Deduction.aspx"
-          ><small>Kentucky Department of Revenue</small><strong
-            >Kentucky standard deduction ↗</strong
+          id="updates-2026"
+          href="/resources/tax-updates#year-2026"
+          ><small>2026 · IRS</small><strong
+            >Charitable gifts without itemizing →</strong
           ><p>
-            Kentucky DOR reports a $110 increase, bringing the 2027 standard
-            deduction to $3,470.
+            See which cash gifts qualify for a deduction of up to $1,000, or
+            $2,000 for joint filers.
           </p></a
         >
-        <a class="entry" href="https://www.irs.gov/irb/2026-25_irb"
-          ><small>Internal Revenue Service</small><strong
-            >Health savings accounts ↗</strong
+        <a
+          class="entry"
+          id="updates-2027"
+          href="/resources/tax-updates#year-2027"
+          ><small>2027 · IRS and Kentucky</small><strong
+            >Supporting local students through scholarships →</strong
           ><p>
-            The IRS lists 2027 base HSA limits of $4,500 for self-only coverage
-            and $9,000 for family coverage.
-          </p></a
-        >
+            Learn how the federal scholarship credit works and what to ask
+            before giving to a scholarship granting organization.
+          </p></a>
       </div>
     </div>
   </section>
@@ -152,6 +155,7 @@ import Layout from "../layouts/Layout.astro";
     </div>
   </section>
 </Layout>
+
 <script is:inline>
   const portrait = document.querySelector(".portrait img");
   const choice = new URLSearchParams(location.search).get("portrait");
@@ -362,6 +366,15 @@ import Layout from "../layouts/Layout.astro";
   .news .entry:first-child {
     border: 0;
     padding-top: 0;
+  }
+  .news .spread + .spread {
+    border-top: 1px solid #ccdaef;
+  }
+  .news .spread {
+    padding-block: clamp(38px, 5vw, 64px);
+  }
+  .news article p + p {
+    margin-top: 14px;
   }
   .news small {
     margin-bottom: 12px;

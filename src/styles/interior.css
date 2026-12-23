@@ -44,7 +44,6 @@
 .interior .contact-lead {
   margin-bottom: 14px;
 }
-.interior .booking-link,
 .interior .guide a,
 .interior .tax-facts__notice a {
   color: #134fa7;
@@ -199,4 +198,80 @@
   .interior .contact-form-card {
     padding: 18px;
   }
+}
+
+.interior .handbook {
+  max-width: 960px;
+}
+.handbook section {
+  border-top: 1px solid #cfdef2;
+  padding-top: 36px;
+  margin-top: 36px;
+}
+.handbook :is(section, .note) {
+  scroll-margin-top: 120px;
+}
+.handbook .entry {
+  display: block;
+  padding: 20px 0;
+}
+.handbook .entry + .entry {
+  border-top: 1px solid #dce7f3;
+}
+.interior .handbook a.entry {
+  text-decoration: none;
+}
+.handbook .entry strong,
+.handbook h3 {
+  font-size: 21px;
+  font-weight: 650;
+}
+.handbook .entry p {
+  font-weight: 400;
+  margin: 10px 0;
+}
+.handbook .entry:hover strong {
+  text-decoration: underline;
+}
+.handbook .jump {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.interior .handbook .jump a,
+.interior .handbook .go {
+  display: inline-block;
+  background: #e9f2ff;
+  padding: 12px 18px;
+  border-radius: 24px;
+  text-decoration: none;
+}
+.interior .handbook .go,
+.interior .handbook .jump a:hover {
+  background: #124999;
+  color: white;
+}
+.handbook .note {
+  background: #edf6ff;
+  border-left: 4px solid #2371c9;
+  padding: 22px;
+  margin-block: 22px;
+  border-radius: 0 16px 16px 0;
+}
+.handbook .note .entry {
+  padding: 0;
+}
+.handbook ol {
+  list-style: decimal;
+  padding-left: 26px;
+  margin: 24px 0;
+  max-width: 72ch;
+}
+.handbook li {
+  padding: 8px 0 8px 6px;
+  line-height: 1.75;
+}
+.handbook li::marker {
+  color: #1454ae;
+  font-weight: 700;
 }
