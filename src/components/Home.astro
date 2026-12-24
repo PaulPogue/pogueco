@@ -71,7 +71,11 @@ const compact = Astro.props.compactHero ?? false;
       <small>Managing your taxes online</small>
         <div class="irs-info">
           <h2>Electronic Payment Options</h2>
-          <p>The IRS is moving toward electronic payments but still accepts paper checks. Sign in to your IRS account to check your balance and review past payments, or choose a payment method below.</p>
+          <p>The IRS encourages direct deposit for refunds and electronic payments for taxes owed.
+            If you file without providing bank account information, you may still receive a paper refund check, but it can take longer.
+            The IRS also continues to accept checks by mail for federal tax payments.</p>
+          <a class="reference irs-guidance" href="https://www.irs.gov/newsroom/questions-and-answers-about-executive-order-14247-modernizing-payments-to-and-from-americas-bank-account"
+              target="_blank" rel="noopener noreferrer">Read the IRS guidance&nbsp;↗</a>
         </div>
         <div class="actions">
           <a href={account} target="_blank" rel="noopener noreferrer">IRS Individual Online Account&nbsp;↗</a><a
@@ -79,7 +83,7 @@ const compact = Astro.props.compactHero ?? false;
           >
         </div><p class="hint">
           <a href="/resources/payments#account"
-            >Need help signing in? View the ID.me guide and video&nbsp;→</a
+            >ID.me guide and video for IRS sign-in&nbsp;→</a
           >
         </p>
     </div>}
@@ -147,7 +151,7 @@ const compact = Astro.props.compactHero ?? false;
           id="updates-2027"
           href="/resources/tax-updates#year-2027"
           ><small>2027 · Generally filed in 2028</small><strong
-            >What’s changing in 2027? →</strong
+            >2027 tax changes →</strong
           ><p>
             Review federal and Kentucky deductions, retirement savings changes and new reporting limits for businesses.
           </p></a>
@@ -246,6 +250,7 @@ const compact = Astro.props.compactHero ?? false;
     line-height: 1.6;
     color: #485d78;
   }
+  .irs-guidance { display: inline-block; margin-top: 10px; }
   .irs-info {
     margin-top: 28px;
     padding-top: 23px;

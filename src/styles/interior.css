@@ -170,6 +170,14 @@
   align-items: end;
   padding-bottom: 0;
 }
+.guide.about > div {
+  container-type: inline-size;
+  min-width: 0;
+}
+.interior .guide.about h1 {
+  font-size: min(8.5cqi, 48px);
+}
+.guide.about a[href^="tel:"] { white-space: nowrap; }
 .guide.about div {
   padding-bottom: 44px;
 }
