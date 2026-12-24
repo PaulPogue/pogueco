@@ -1,0 +1,33 @@
+---
+import "./home-compact.css";
+import Home from "./Home.astro";
+---
+<Home {...Astro.props} compactHero>
+  <div slot="introduction" class="heritage">
+    <p>Pogue &amp; Company CPAs serves individuals and businesses.</p>
+    <strong>Formerly Sullivan &amp; Curry, LLP</strong>
+    <span>The same team continues to serve Greenville, Muhlenberg County and Western Kentucky.</span>
+  </div>
+</Home>
+<style>
+  :global(.intro .comparison-size) { display: none; }
+  .heritage { max-width: 490px; color: #edf6ff; line-height: 1.45; }
+  .heritage p { text-wrap: balance; font-size: 18px; margin: 0; }
+  .heritage strong { display: block; margin: 16px 0 3px; font-size: 18px; color: #a0daff; }
+  .heritage span { display: block; font-size: 15px; max-width: 46ch; }
+  :global(.intro section:has(.heritage) h1) { margin: 12px 0 16px; }
+  @media (max-width: 1050px) {
+    .heritage { line-height: 1.35; }
+    .heritage p, .heritage strong { font-size: 16px; }
+    .heritage strong { margin-top: 10px; }
+    .heritage span { font-size: 14px; }
+  }
+  /* Use the original introduction to size the mobile comparison at each width. */
+  @media (max-width: 780px) {
+    :global(.intro section:has(.heritage)) { display: grid; }
+    :global(.intro section:has(.heritage) h1) { margin: 18px 0 24px; }
+    :global(.intro .comparison-size) { display: block; visibility: hidden; grid-area: 3 / 1; }
+    .heritage { grid-area: 3 / 1; align-self: center; margin-block: -16px; line-height: 1.3; }
+    .heritage strong { margin-top: 8px; }
+  }
+</style>

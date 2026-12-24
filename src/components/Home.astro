@@ -24,10 +24,11 @@ const compact = Astro.props.compactHero ?? false;
       <section>
         <small>Greenville, Kentucky</small>
         <h1>Accounting.<br />Tax. <em>Payroll.</em></h1>
-        <p>
+        <p class:list={{ "comparison-size": Astro.slots.has("introduction") }} aria-hidden={Astro.slots.has("introduction") || undefined}>
           Pogue &amp; Company CPAs, formerly Sullivan &amp; Curry, provides
           accounting, tax and payroll services for individuals and businesses.
         </p>
+        <slot name="introduction" />
         {!compact && <Fragment>
         <div class="irs-info">
           <h2>The IRS is moving toward electronic payments.</h2>
