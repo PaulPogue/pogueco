@@ -35,3 +35,20 @@
   #pay.compact .methods { grid-row: 3; }
   #pay.spread.compact { gap: 28px; }
 }
+
+.intro .comparison-size, .heritage .short-history { display: none; }
+.intro .heritage { max-width: 575px; }
+.sky .intro section:first-child .heritage p {
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.4;
+  max-width: none;
+  margin: 0;
+  text-wrap: pretty;
+}
+.sky .intro section:first-child .heritage p + p { margin-top: 10px; }
+.heritage strong { white-space: nowrap; color: #a0daff; font-weight: 700; }
+.sky .intro section:has(.heritage) h1 { margin: 12px 0 16px; }
+@media (max-width: 1080px) {
+  .heritage .full-history { display: none; }
+  .heritage .short-history { display: block; }
+}
