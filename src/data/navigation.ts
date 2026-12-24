@@ -23,6 +23,28 @@ export const services = [
     "payroll",
   ],
 ] as const;
+export const calculators = [
+  [
+    "Loan calculator",
+    "/loan",
+    "Estimate payments, borrowing amounts, rates or terms",
+  ],
+  [
+    "Amortization calculator",
+    "/amortization",
+    "Prepare a detailed repayment schedule",
+  ],
+  [
+    "Savings & compound interest",
+    "/savings",
+    "Project your balance and interest earnings",
+  ],
+  [
+    "Margin & markup",
+    "/margin-markup",
+    "Calculate selling prices and gross profit",
+  ],
+] as const;
 export const menus = [
   {
     name: "Services",
@@ -87,4 +109,5 @@ export const menus = [
       ],
     ],
   },
+  { name: "Calculators", items: calculators },
 ];

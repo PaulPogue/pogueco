@@ -324,3 +324,15 @@
   color: #1454ae;
   font-weight: 700;
 }
+
+/* Keep all four dropdown triggers on one line before the mobile breakpoint. */
+@media (min-width: 1000px) and (max-width: 1160px) {
+  body header[data-site-header] { gap: 8px; padding-inline: 17px 10px; font-size: 13px; }
+  header[data-site-header] #navigation { gap: 3px; }
+  header[data-site-header] #navigation summary { white-space: nowrap; padding-inline: 6px; }
+  body header[data-site-header] .wordmark { width: 110px; }
+  body header[data-site-header] #navigation .contact, body header[data-site-header] a.portal { padding-inline: 11px; white-space: nowrap; }
+}
+@media (min-width: 1000px) {
+  #navigation .menu-panel.calculators { width: min(840px,100%); grid-template-columns: 1fr 1fr; }
+}

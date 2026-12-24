@@ -1,300 +1,158 @@
 ---
-import Layout from "../layouts/Layout.astro";
-
-const lastUpdated = "July 30, 2026";
-const firmName = "Pogue & Company CPAs PLLC";
-const firmCity = "Greenville, Kentucky";
-const contactUrl = "/contact";
+import Policy from "../layouts/Policy.astro";
 ---
 
-<Layout title="Privacy policy">
-  <section class="py-12">
-    <div class="mx-auto max-w-5xl px-4">
-      <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
-        <header class="flex flex-col gap-3">
-          <h1 class="text-4xl font-semibold tracking-tight text-slate-900">
-            Privacy Policy
-          </h1>
-          <p class="text-base text-slate-600 leading-relaxed">
-            {firmName} is committed to protecting the privacy and confidentiality
-            of our clients and website visitors. This policy explains what information
-            we collect, how we use it, and the steps we take to keep it safe.
-          </p>
-          <p class="text-sm text-slate-500">Last Updated: {lastUpdated}</p>
-        </header>
+<Policy title="Privacy Policy" updated="December 24, 2026">
+  <p>
+    Pogue &amp; Company CPAs PLLC provides accounting, tax preparation and
+    payroll services in Greenville, Kentucky. This policy explains how we handle
+    information you share with our office and information collected when you
+    visit pogue.cpa.
+  </p>
 
-        <!-- Who We Are -->
-        <section class="mt-10 rounded-xl bg-slate-50 p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">Who We Are</h2>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            {firmName} is a licensed Certified Public Accounting firm located in
-            {firmCity}. We provide tax preparation, accounting, payroll, and
-            related financial services to individuals and businesses. Our
-            professional obligations under federal and state law — including IRS
-            regulations and Kentucky CPA licensing requirements — require us to
-            maintain strict confidentiality of all client information.
-          </p>
-        </section>
+  <h2>Client information</h2>
+  <p>
+    Depending on the services you request, we may collect contact and taxpayer
+    identification information, prior returns, income and expense records,
+    payroll details, bank account information and supporting documents.
+  </p>
+  <p>
+    We use these records to prepare returns and financial statements, process
+    payroll, provide advice, communicate with you about your account and meet
+    our legal and professional obligations.
+  </p>
 
-        <!-- Information We Collect -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            Information We Collect
-          </h2>
+  <h2>Contact form and email</h2>
+  <p>
+    Our contact form is for general inquiries. We use Web3Forms to deliver your
+    name, contact details, preferred contact method and message to our office.
+    Web3Forms may process technical information, such as your IP address and
+    browser details, for delivery and spam prevention. See the <a
+      href="https://web3forms.com/privacy"
+      target="_blank"
+      rel="noopener noreferrer">Web3Forms Privacy Policy&nbsp;↗</a
+    >.
+  </p>
+  <p>
+    Please use the <a
+      href="https://pogue.clientportal.com/#/login"
+      target="_blank"
+      rel="noopener noreferrer">Client Portal&nbsp;↗</a
+    > for tax documents, Social Security numbers and banking information. Please
+    do not send these details through the contact form, email or text messages.
+  </p>
 
-          <p class="mt-3 text-slate-700 font-semibold">From clients:</p>
-          <ul class="mt-2 list-disc pl-5 space-y-2 text-slate-700">
-            <li>Name, address, phone number, and email address</li>
-            <li>
-              Social Security Numbers, EINs, and taxpayer identification numbers
-            </li>
-            <li>
-              Financial records including income, expenses, and asset
-              information
-            </li>
-            <li>
-              Payroll data including employee information and compensation
-              records
-            </li>
-            <li>
-              Bank account and payment information necessary to complete
-              services
-            </li>
-            <li>Prior-year tax returns and supporting documents</li>
-          </ul>
+  <h2>Client portal and security</h2>
+  <p>
+    We use Canopy to exchange documents with clients. We restrict access to
+    client records to authorized personnel who need them for their work. We use
+    network safeguards, password policies and access controls to protect these
+    records. No electronic system can guarantee complete security.
+  </p>
+  <p>
+    For more information about Canopy’s handling of personal information, see
+    the <a
+      href="https://www.getcanopy.com/privacy-policy/"
+      target="_blank"
+      rel="noopener noreferrer">Canopy Privacy Policy&nbsp;↗</a
+    >.
+  </p>
 
-          <p class="mt-5 text-slate-700 font-semibold">
-            From website visitors:
-          </p>
-          <ul class="mt-2 list-disc pl-5 space-y-2 text-slate-700">
-            <li>
-              Information you voluntarily submit through contact or intake forms
-            </li>
-            <li>
-              Basic technical data such as browser type, referring page, and
-              general geographic location, collected automatically through
-              standard web server logs
-            </li>
-          </ul>
-        </section>
+  <h2>Confidentiality and disclosures</h2>
+  <p>
+    We protect client information under applicable law and professional
+    standards. Where permitted by law, we may share information with your
+    authorization, with tax agencies to complete your filings, or with service
+    providers subject to confidentiality obligations. We may also disclose
+    information when legally required or as permitted to prevent fraud or
+    unauthorized access.
+  </p>
+  <p>
+    We do not sell, rent or share your personal information with third parties
+    or affiliates for marketing or promotional purposes.
+  </p>
 
-        <!-- How We Use Your Information -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            How We Use Your Information
-          </h2>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            We use the information we collect solely to provide and improve the
-            professional services you have engaged us to perform, which may
-            include:
-          </p>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
-            <li>Preparing and filing federal and state tax returns</li>
-            <li>Processing payroll and related filings</li>
-            <li>Providing accounting, bookkeeping, and advisory services</li>
-            <li>
-              Communicating with you about your account, deadlines, and
-              deliverables
-            </li>
-            <li>Complying with our legal and professional obligations</li>
-            <li>Responding to inquiries submitted through this website</li>
-          </ul>
-          <p class="mt-4 text-slate-700 leading-relaxed">
-            We do <span class="font-semibold">not</span> sell, rent, or share your
-            personal information, including your mobile phone number, with third
-            parties or affiliates for marketing or promotional purposes. No mobile
-            information will be shared with third parties or affiliates for marketing
-            or promotional purposes. Text messaging originator opt-in data and consent
-            will not be shared with any third parties, except as necessary to provide
-            messaging services or as required by law.
-          </p>
-        </section>
-        <!-- SMS Communications -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            SMS Communications
-          </h2>
+  <h2>Text messages (SMS)</h2>
+  <p>
+    If you contact us by text, we may respond about your tax, accounting,
+    payroll or advisory services. We limit texts to low-volume, conversational
+    messages with clients. Message frequency varies. Message and data rates may
+    apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for assistance.
+  </p>
+  <p>
+    No mobile information will be shared with third parties or affiliates for
+    marketing or promotional purposes. Text messaging originator opt-in data and
+    consent will not be shared with any third parties, except as necessary to
+    provide messaging services or as required by law.
+  </p>
 
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            If you choose to communicate with Pogue & Company CPAs PLLC by text
-            message, we may respond regarding your tax, accounting, payroll, or
-            advisory services. We may also receive SMS messages sent to our
-            business phone numbers, including security verification messages
-            such as multi-factor authentication (MFA) codes used to access
-            business systems.
-          </p>
+  <h2>Website hosting, cookies and analytics</h2>
+  <p>
+    Netlify hosts our website. When you visit, our hosting provider may process
+    technical details such as your IP address, browser, pages requested and
+    referring website to deliver and protect the site.
+  </p>
+  <p>
+    We use Google Analytics to understand how visitors find and use our website
+    and to improve its content. Google Analytics uses cookies and similar
+    technologies to collect information about pages visited, interactions,
+    device and browser characteristics and approximate location.
+  </p>
+  <p>
+    You can manage cookies in your browser settings. Learn <a
+      href="https://policies.google.com/technologies/partner-sites"
+      target="_blank"
+      rel="noopener noreferrer"
+      >how Google uses information from sites that use its services&nbsp;↗</a
+    > or review <a
+      href="https://policies.google.com/privacy"
+      target="_blank"
+      rel="noopener noreferrer">Google’s Privacy Policy&nbsp;↗</a
+    >.
+  </p>
 
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            Because text messaging is not a secure method of communication, we
-            encourage clients to avoid sending Social Security numbers, taxpayer
-            identification numbers, financial account information, tax
-            documents, or other sensitive personally identifiable information
-            (PII) by SMS. Whenever possible, we recommend using our secure
-            client portal for transmitting confidential information.
-          </p>
+  <h2>Financial calculators</h2>
+  <p>
+    Calculations take place in your browser. The calculators do not submit the
+    amounts you enter to our firm. When you open an amortization schedule from
+    the loan calculator, your browser temporarily stores the loan details for
+    that transfer. The schedule removes those details from session storage when
+    it reads them.
+  </p>
+  <p>
+    Downloaded reports and spreadsheets are saved to the location you choose or
+    your browser’s default download folder. If you use a shared device, remove
+    any files you do not want others to access.
+  </p>
 
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            SMS communications are limited to low-volume, conversational
-            communications with clients. Message frequency varies. Message and
-            data rates may apply. Reply
-            <span class="font-semibold"> STOP</span> to opt out or
-            <span class="font-semibold"> HELP</span> for assistance.
-          </p>
-        </section>
+  <h2>Third-party websites</h2>
+  <p>
+    Our site links to government agencies, payment services and other providers.
+    We also use Microsoft Bookings for online scheduling. These providers have
+    their own privacy practices. Review their policies before submitting
+    personal information.
+  </p>
 
-        <!-- Confidentiality & Disclosure -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            Confidentiality & Permitted Disclosures
-          </h2>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            As CPAs, we are bound by professional standards and applicable law
-            to keep your information strictly confidential. We will not disclose
-            your information to any third party except in the following limited
-            circumstances:
-          </p>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-slate-700">
-            <li>With your explicit written consent</li>
-            <li>
-              To government agencies (e.g., IRS, Kentucky DOR) as required by
-              law or as necessary to complete your filings
-            </li>
-            <li>
-              To service providers who assist us in delivering our services
-              (such as our secure document portal), who are bound by
-              confidentiality obligations
-            </li>
-            <li>
-              As required by a valid court order, subpoena, or applicable law
-            </li>
-            <li>
-              To protect against fraud, unauthorized access, or illegal activity
-            </li>
-          </ul>
-        </section>
+  <h2>Record retention</h2>
+  <p>
+    We retain client records in accordance with applicable laws, professional
+    standards and our firm’s record retention policies. Retention periods vary
+    depending on the nature of the records and the services provided. Records
+    are securely disposed of when they are no longer required.
+  </p>
 
-        <!-- Client Portal & Security -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            Client Portal & Data Security
-          </h2>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            We use Canopy Tax, a secure cloud-based document management and
-            client portal platform, to exchange documents with clients. Canopy
-            Tax employs industry-standard encryption and access controls to
-            protect your files in transit and at rest.
-          </p>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            Within our firm, access to client data is restricted to authorized
-            personnel on a need-to-know basis. We maintain internal controls
-            including secure networking, password policies, and access
-            management to safeguard the information entrusted to us.
-          </p>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            While we take all reasonable precautions, no method of electronic
-            transmission or storage is 100% secure. We encourage clients to use
-            our secure portal rather than email when sharing sensitive
-            documents.
-          </p>
-        </section>
+  <h2>Access and corrections</h2>
+  <p>
+    You may contact our office to request access to your information, ask us to
+    correct an error or discuss how we use your information.
+  </p>
 
-        <!-- Cookies & Analytics -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">
-            Cookies & Analytics
-          </h2>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            Our website may use standard cookies and analytics tools to improve
-            website functionality, monitor traffic, and better understand how
-            visitors interact with our site. These tools do not collect
-            sensitive tax or financial information. You may disable cookies at
-            any time through your browser settings, though doing so may affect
-            certain site functionality.
-          </p>
-        </section>
-
-        <!-- Data Retention -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">Data Retention</h2>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            We retain client records for the period required by applicable
-            professional standards, IRS guidelines, and Kentucky law — generally
-            a minimum of seven years. Records may be retained longer where
-            required by law or ongoing engagement obligations. Upon expiration
-            of the applicable retention period, records are securely destroyed.
-          </p>
-        </section>
-
-        <!-- Your Rights -->
-        <section class="mt-8 rounded-xl bg-white p-6 ring-1 ring-slate-200">
-          <h2 class="text-xl font-semibold text-slate-900">Your Rights</h2>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            You have the right to request access to the information we hold
-            about you, to request corrections to inaccurate information, and to
-            ask questions about how your data is used. To make any such request,
-            please contact us using the information below.
-          </p>
-        </section>
-
-        <!-- Changes to This Policy -->
-        <section
-          class="mt-8 rounded-xl bg-[var(--firmLightBlue)]/20 p-6 ring-1 ring-amber-200"
-        >
-          <h2 class="text-xl font-semibold text-slate-900">
-            Changes to This Policy
-          </h2>
-          <p class="mt-3 text-slate-700 leading-relaxed">
-            We may update this Privacy Policy from time to time. When we do, we
-            will revise the "Last Updated" date at the top of this page. We
-            encourage you to review this page periodically. Continued use of our
-            services following any update constitutes your acceptance of the
-            revised policy.
-          </p>
-        </section>
-
-        <!-- Professional Confidentiality Notice -->
-        <div class="mt-8 rounded-lg bg-slate-100 p-4 text-sm text-slate-600">
-          <p class="font-semibold mb-2">Professional Confidentiality Notice</p>
-          <p>
-            All information shared with {firmName} in connection with professional
-            services is subject to CPA confidentiality obligations under applicable
-            federal and state law and the AICPA Code of Professional Conduct. This
-            website privacy policy supplements, and does not replace, those professional
-            obligations.
-          </p>
-        </div>
-
-        <!-- Contact -->
-        <div class="mt-8 text-center">
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">
-            Questions About This Policy?
-          </h3>
-          <div class="text-slate-600 mb-6 space-y-1">
-            <p class="font-medium">{firmName}</p>
-            <p>PO Box 133 · 1254 US Hwy 62 W</p>
-            <p>Greenville, KY 42345</p>
-            <p>
-              <a href="tel:2703389290" class="hover:text-blue-600 transition">
-                270-338-9290
-              </a>
-            </p>
-            <p>
-              <a
-                href="mailto:info@pogue.cpa"
-                class="text-blue-600 hover:underline"
-              >
-                info@pogue.cpa
-              </a>
-            </p>
-          </div>
-          <a
-            href={contactUrl}
-            class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-medium"
-          >
-            Contact Us
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-</Layout>
+  <h2>Policy updates</h2>
+  <p>
+    We will update the date on this page when we revise the policy. Our
+    professional confidentiality obligations continue to apply. For information
+    about using our website and calculators, see our <a href="/terms"
+      >Terms of Use</a
+    >.
+  </p>
+</Policy>

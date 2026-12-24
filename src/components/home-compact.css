@@ -36,7 +36,7 @@
   #pay.spread.compact { gap: 28px; }
 }
 
-.intro .comparison-size, .heritage .short-history { display: none; }
+.heritage .short-history { display: none; }
 .intro .heritage { max-width: 575px; }
 .sky .intro section:first-child .heritage p {
   font-size: clamp(15px, 1.25vw, 17px);

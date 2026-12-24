@@ -1,0 +1,49 @@
+---
+import Layout from "./Layout.astro";
+interface Props {
+  title: string;
+  updated: string;
+}
+const { title, updated } = Astro.props;
+---
+
+<Layout title={title}>
+  <article class="guide policy">
+    <small>Pogue &amp; Company CPAs PLLC</small>
+    <h1>{title}</h1>
+    <p class="updated">Last updated {updated}</p>
+    <slot />
+    <h2>Contact us</h2>
+    <p>
+      For questions about this page, <a href="/contact">contact our office</a> or
+      call <a href="tel:+12703389290">(270) 338-9290</a>.
+    </p>
+    <address>
+      Pogue &amp; Company CPAs PLLC<br />
+      PO Box 1<br />
+      Greenville, KY 42345<br />
+      <a href="mailto:info@pogue.cpa">info@pogue.cpa</a>
+    </address>
+  </article>
+</Layout>
+<style>
+  .interior .guide.policy {
+    max-width: 920px;
+  }
+  .policy .updated {
+    font-size: 14px;
+    margin: 12px 0 28px;
+  }
+  .policy :global(p),
+  .policy :global(h2) {
+    max-width: none;
+  }
+  .policy address {
+    font-style: normal;
+    color: #435878;
+    line-height: 1.7;
+  }
+  .policy a[href^="tel:"] {
+    white-space: nowrap;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
-import { menus } from "../data/navigation";
+import { calculators, menus } from "../data/navigation";
 import {
+  FiPercent, FiBarChart2, FiTrendingUp, FiGrid,
   FiBookOpen,
   FiFileText,
   FiUsers,
@@ -159,6 +160,15 @@ const panels = [
         ],
       },
     ],
+  },
+  {
+    id:"calculators", name:"Calculators",
+    groups:["Loans","Savings & business"].map((heading,i)=>({
+      heading,
+      links:calculators.slice(i*2,i*2+2).map(([title,url,desc],j)=>({
+        title,url,desc,Icon:[FiPercent,FiGrid,FiTrendingUp,FiBarChart2][i*2+j]
+      }))
+    }))
   },
 ];
 interface Props {

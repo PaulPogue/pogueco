@@ -1,0 +1,94 @@
+.simple-tool .amortization-field,
+.simple-tool .amortization-summary > div {
+  min-width: 0;
+}
+.simple-tool .amortization-summary strong {
+  overflow-wrap: anywhere;
+}
+.simple-tool .amortization-summary > div:first-child {
+  background: #edf5ff;
+}
+.simple-tool .amortization-form-note {
+  margin-bottom: 0;
+}
+.simple-tool .amortization-actions,
+.simple-tool .amortization-output-actions {
+  flex-wrap: wrap;
+}
+.loan-next,
+.chart-axis,
+.chart-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.loan-next p,
+.calc-terms,
+.chart-axis,
+.chart-key {
+  color: #415878;
+  font-size: 15px;
+}
+.calc-terms {
+  margin-top: 20px;
+}
+.growth {
+  margin-top: 32px;
+}
+.growth h2 {
+  font-size: 1.6rem;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  color: #10264b;
+}
+.chart-key {
+  justify-content: flex-start;
+  gap: 24px;
+  margin: 10px 0 20px;
+}
+.chart-key span:before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: #194ba9;
+}
+.chart-key span + span:before {
+  background: #76d8e5;
+}
+.growth svg {
+  width: 100%;
+  height: clamp(150px, 22vw, 270px);
+  background: repeating-linear-gradient(#dee8f4 0 1px, transparent 1px 25%);
+}
+.chart-axis {
+  margin: 6px 0 24px;
+}
+.growth caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.growth .amortization-table-wrap {
+  overflow: auto;
+}
+@media print {
+  .loan-next button {
+    display: none;
+  }
+  .growth svg {
+    height: 130px;
+  }
+  .growth .amortization-table-wrap {
+    overflow: visible;
+    max-height: none;
+  }
+  .growth {
+    print-color-adjust: exact;
+  }
+}

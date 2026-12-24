@@ -1,63 +1,28 @@
 ---
-import washington from "../assets/images/washington-phone.png";
-import franklin from "../assets/images/franklin-headphones.png";
-import { getImage } from "astro:assets";
-const phone = await getImage({ src: washington, width: 1120, format: "webp" });
-const headphones = await getImage({
-  src: franklin,
-  width: 1120,
-  format: "webp",
-});
 import lincoln from "../assets/images/lincoln-tablet-wavy.png";
 import book from "../assets/images/ledger-spreadsheet.png";
 import paymentScene from "../assets/images/washington-franklin-pay.png";
 import { Image } from "astro:assets";
 import { services, account, bank, cards } from "../data/navigation";
 import Layout from "../layouts/Layout.astro";
-const compact = Astro.props.compactHero ?? false;
 ---
 
-<Layout home preview={Astro.url.pathname !== "/"}>
-  <div class:list={["sky", { compact }]}>
+<Layout home>
+  <div class="sky compact">
     <div class="ledger" aria-hidden="true"></div>
     <div class="wrap intro">
       <section>
         <small>Greenville, Kentucky</small>
         <h1>Accounting.<br />Tax. <em>Payroll.</em></h1>
-        <p class:list={{ "comparison-size": Astro.slots.has("introduction") }} aria-hidden={Astro.slots.has("introduction") || undefined}>
-          Pogue &amp; Company CPAs, formerly Sullivan &amp; Curry, provides
-          accounting, tax and payroll services for individuals and businesses.
-        </p>
         <slot name="introduction" />
-        {!compact && <Fragment>
-        <div class="irs-info">
-          <h2>The IRS is moving toward electronic payments.</h2>
-          <p>While paper checks are still accepted, you can manage your tax account,
-            review payment history and explore electronic payment options online.</p>
-        </div>
-        <div class="actions">
-          <a href={account} target="_blank" rel="noopener noreferrer">IRS Individual Online Account ↗</a><a
-            href="/resources/payments">Explore electronic payment options →</a
-          >
-        </div><p class="hint">
-          <a href="/resources/payments#account"
-            >Need help signing in? See the ID.me steps and video&nbsp;→</a
-          >
-        </p>
-        </Fragment>}
       </section>
-      <div
-        class="portrait"
-        data-washington={phone.src}
-        data-franklin={headphones.src}
-      >
+      <div class="portrait">
         <Image
-          src={Astro.props.heroImage ?? lincoln}
+          src={lincoln}
           width={1120}
           loading="eager"
           fetchpriority="high"
-          alt={Astro.props.heroAlt ??
-            "Lincoln peering over his sunglasses at a tablet"}
+          alt="Lincoln peering over his sunglasses at a tablet"
         />
       </div>
     </div>
@@ -67,8 +32,8 @@ const compact = Astro.props.compactHero ?? false;
       <a href="#refund">Check a refund ↓</a>
     </div>
   </div>
-  <section id="pay" class:list={["wrap spread", { compact }]}>
-    {compact && <div>
+  <section id="pay" class="wrap spread compact">
+    <div>
       <small>Managing your taxes online</small>
         <div class="irs-info">
           <h2>Electronic Payment Options</h2>
@@ -87,9 +52,8 @@ const compact = Astro.props.compactHero ?? false;
             >ID.me guide and video for IRS sign-in&nbsp;→</a
           >
         </p>
-    </div>}
+    </div>
     <div class="methods">
-      {!compact && <Fragment><small>Individual tax payments</small><h2>Ways to pay online</h2></Fragment>}
       <a class="entry" href={bank}
          target="_blank" rel="noopener noreferrer"><strong>IRS Direct Pay&nbsp;↗</strong><p>
           Pay federal taxes directly from your bank account. No fee or IRS sign-in required.
@@ -180,20 +144,8 @@ const compact = Astro.props.compactHero ?? false;
       }
     </div>
   </section>
-  <slot />
 </Layout>
 
-<script is:inline>
-  const portrait = document.querySelector(".portrait img");
-  const choice = new URLSearchParams(location.search).get("portrait");
-  if (choice === "washington" || choice === "franklin") {
-    portrait.src = portrait.parentElement.dataset[choice];
-    portrait.alt =
-      choice === "washington"
-        ? "George Washington checking a smartphone"
-        : "Benjamin Franklin wearing headphones";
-  }
-</script>
 <style>
   .wrap {
     width: min(1160px, 92%);
@@ -265,16 +217,6 @@ const compact = Astro.props.compactHero ?? false;
     margin-bottom: 8px;
     text-wrap: balance;
   }
-  .intro section:first-child .irs-info p {
-    font-size: 16px;
-    max-width: 54ch;
-    text-wrap: pretty;
-  }
-  .intro section:first-child p {
-    font-size: 18px;
-    color: #edf6ff;
-    max-width: 42ch;
-  }
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -298,10 +240,6 @@ const compact = Astro.props.compactHero ?? false;
   #refund a:hover,
   .kentucky a:hover {
     text-decoration: underline;
-  }
-  .intro section:first-child p.hint {
-    font-size: 14px;
-    max-width: 54ch;
   }
   .spread {
     display: grid;

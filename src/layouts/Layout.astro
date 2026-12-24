@@ -9,23 +9,22 @@ import logo from "../assets/logos/logoColor.png";
 import { Image } from "astro:assets";
 interface Props {
   title?: string;
-  preview?: boolean;
   home?: boolean;
 }
-const { title, preview = false, home = false } = Astro.props;
+const { title, home = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    {import.meta.env.PROD && !preview && <Analytics />}
+    {import.meta.env.PROD && <Analytics />}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>
       {title ? title + " | Pogue & Company CPAs" : "Pogue & Company CPAs"}
-    </title>{preview && <meta name="robots" content="noindex" />}
+    </title>
   </head>
 
   <body>
@@ -44,25 +43,10 @@ const { title, preview = false, home = false } = Astro.props;
       <button aria-expanded="false" aria-controls="navigation">Menu ☰</button>
       <nav id="navigation" aria-label="Main">
         {
-          menus.map(({ name, items }) => (
+          menus.map(({ name }) => (
             <details name="primary">
               <summary>{name}</summary>
               <MenuPanel name={name} />
-              {Astro.url.pathname.replace(/\/$/, "") === "/menu-preview" && (
-                <div class="tray">
-                  {items.map(([label, url, description]) => (
-                    <a
-                      href={url}
-                      {...(/^https?:\/\//i.test(url)
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                    >
-                      {label} {url.startsWith("https") ? "↗" : "→"}
-                      {description && <span>{description}</span>}
-                    </a>
-                  ))}
-                </div>
-              )}
             </details>
           ))
         }
@@ -106,9 +90,11 @@ const { title, preview = false, home = false } = Astro.props;
           </div>
         </div>
         <div class="end">
-          <Copyright /><a href="/privacy">Privacy Policy</a><a href="#top"
-            >Back to top ↑</a
-          >
+          <Copyright />
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Use</a>
+          <a href="/contact">Contact</a>
+          <a href="#top">Back to top ↑</a>
         </div>
       </div>
     </footer>
@@ -278,34 +264,6 @@ const { title, preview = false, home = false } = Astro.props;
     transform: rotate(225deg);
     margin-bottom: 0;
   }
-  .tray {
-    display: grid;
-    position: absolute;
-    inset: calc(100% + 10px) 0 auto;
-    background: white;
-    padding: 18px;
-    border-radius: 22px;
-    grid-template-columns: repeat(3, 1fr);
-    box-shadow: 0 16px 50px #00133633;
-  }
-  details:last-of-type .tray {
-    grid-template-columns: 1fr 1fr;
-  }
-  .tray a {
-    padding: 18px;
-    border-radius: 12px;
-    font-size: 17px;
-  }
-  .tray span {
-    display: block;
-    font-weight: 400;
-    color: #52657f;
-    font-size: 14px;
-    margin-top: 6px;
-  }
-  .tray a:hover {
-    background: #edf5ff;
-  }
   .portal,
   .contact {
     padding: 11px 21px;
@@ -426,8 +384,7 @@ const { title, preview = false, home = false } = Astro.props;
       padding: 12px 0;
     }
     header nav summary,
-    header nav > a:not(.contact),
-    .tray a {
+    header nav > a:not(.contact) {
       display: flex;
       align-items: center;
       min-height: 48px;
@@ -437,28 +394,9 @@ const { title, preview = false, home = false } = Astro.props;
     header nav summary {
       justify-content: space-between;
     }
-    .tray a {
-      display: block;
-      line-height: 1.5;
-    }
-    .tray a + a {
-      border-top: 1px solid #d8e4f4;
-      border-radius: 0;
-    }
-    .tray {
-      margin: 6px 0;
-    }
     .contact {
       margin: 6px 0 0;
       text-align: center;
-    }
-    .tray,
-    details:last-of-type .tray {
-      position: static;
-      grid-template-columns: 1fr;
-      background: #f1f6fc;
-      box-shadow: none;
-      padding: 6px;
     }
   }
   @media (max-width: 780px) {
@@ -550,10 +488,6 @@ const { title, preview = false, home = false } = Astro.props;
       color: #104799;
     }
   }
-  .tray {
-    max-height: calc(100dvh - 125px);
-    overflow: auto;
-  }
   button {
     min-height: 44px;
   }
@@ -568,10 +502,6 @@ const { title, preview = false, home = false } = Astro.props;
     text-align: left;
   }
   @media (max-width: 999px) {
-    .tray {
-      max-height: none;
-      overflow: visible;
-    }
     nav {
       overscroll-behavior: contain;
     }
