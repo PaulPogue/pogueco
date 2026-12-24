@@ -95,11 +95,16 @@ const [art, ...icons] = config[title];
   }
   .mast {
     padding: 150px 0 106px;
-    background:
-      linear-gradient(transparent 50%, #041332),
-      repeating-linear-gradient(0deg, #89daff12 0 1px, transparent 1px 34px),
-      repeating-linear-gradient(90deg, #89daff12 0 1px, transparent 1px 144px),
-      linear-gradient(115deg, #030833, #124990);
+    background: linear-gradient(115deg, #030833, #124990);
+  }
+  /* Fade the ledger and gradient together behind the overlapping cards. */
+  .mast::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(transparent 50%, #041332 98%);
   }
   small {
     font-weight: 650;
@@ -126,6 +131,8 @@ const [art, ...icons] = config[title];
     max-width: 65ch;
   }
   .cards {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;

@@ -1,0 +1,351 @@
+---
+import { menus } from "../data/navigation";
+import {
+  FiBookOpen,
+  FiFileText,
+  FiUsers,
+  FiCalendar,
+  FiClock,
+  FiHelpCircle,
+  FiList,
+  FiSliders,
+  FiPlayCircle,
+  FiUser,
+  FiCreditCard,
+  FiMapPin,
+  FiSearch,
+  FiMap,
+  FiArrowUpRight,
+  FiArrowRight,
+  FiDollarSign,
+} from "react-icons/fi";
+const [services, tax, pay] = menus.map((m) => m.items);
+const [help, facts, updates26, updates27, filing, itemize, withholding] = tax;
+const [
+  account,
+  compare,
+  federal,
+  kentucky,
+  federalRefund,
+  kentuckyRefund,
+  states,
+] = pay;
+const panels = [
+  {
+    id: "services",
+    name: "Services",
+    groups: services.map(([title, url, desc], i) => ({
+      heading: "",
+      links: [{ title, url, desc, Icon: [FiBookOpen, FiFileText, FiUsers][i] }],
+    })),
+  },
+  {
+    id: "tax",
+    name: "Tax Center",
+    groups: [
+      {
+        heading: "Tax information",
+        links: [
+          {
+            title: facts[0],
+            url: facts[1],
+            Icon: FiBookOpen,
+            desc: "2026 and 2027 rates and limits",
+          },
+          {
+            title: updates26[0],
+            url: updates26[1],
+            Icon: FiCalendar,
+            desc: "Most individual returns filed in 2027",
+          },
+          {
+            title: updates27[0],
+            url: updates27[1],
+            Icon: FiClock,
+            desc: "Most individual returns filed in 2028",
+          },
+        ],
+      },
+      {
+        heading: "Tools & guidance",
+        links: [
+          {
+            title: filing[0],
+            url: filing[1],
+            Icon: FiHelpCircle,
+            desc: "Check federal filing requirements",
+          },
+          {
+            title: itemize[0],
+            url: itemize[1],
+            Icon: FiList,
+            desc: "Compare deduction options",
+          },
+          {
+            title: withholding[0],
+            url: withholding[1],
+            Icon: FiSliders,
+            desc: "Review your paycheck withholding",
+          },
+          {
+            title: "IRS sign-in help",
+            url: help[1],
+            Icon: FiPlayCircle,
+            desc: "ID.me setup guide and video",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "payments",
+    name: "Payments & Refunds",
+    groups: [
+      {
+        heading: "Online accounts",
+        links: [
+          {
+            title: account[0],
+            url: account[1],
+            Icon: FiUser,
+            desc: "Sign in or create an account",
+          },
+          {
+            title: "ID.me setup help",
+            url: help[1],
+            Icon: FiPlayCircle,
+            desc: "Follow the steps or watch the video",
+          },
+        ],
+      },
+      {
+        heading: "Make a payment",
+        links: [
+          {
+            title: federal[0],
+            url: federal[1],
+            Icon: FiDollarSign,
+            desc: "IRS payment options",
+          },
+          {
+            title: kentucky[0],
+            url: kentucky[1],
+            Icon: FiMapPin,
+            desc: "Kentucky Department of Revenue",
+          },
+          {
+            title: "Compare ways to pay",
+            url: compare[1],
+            Icon: FiCreditCard,
+            desc: "Bank transfers, cards and wallets",
+          },
+        ],
+      },
+      {
+        heading: "Check a refund",
+        links: [
+          {
+            title: "Federal refund",
+            url: federalRefund[1],
+            Icon: FiSearch,
+            desc: "Track your refund with the IRS",
+          },
+          {
+            title: "Kentucky refund",
+            url: kentuckyRefund[1],
+            Icon: FiMapPin,
+            desc: "Check your state refund status",
+          },
+        ],
+      },
+    ],
+  },
+];
+interface Props {
+  name: string;
+}
+const { id, groups } = panels.find((panel) => panel.name === Astro.props.name)!;
+---
+
+<div class:list={["menu-panel", id]}>
+  {
+    groups.map(({ heading, links }) => (
+      <div class="cluster">
+        {heading && <p>{heading}</p>}
+        {links.map(({ title, url, Icon, desc }) => {
+          const external = url.startsWith("https:");
+          const Arrow = external ? FiArrowUpRight : FiArrowRight;
+          return (
+            <a
+              href={url}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+            >
+              <span class="tile">
+                <Icon size={20} aria-hidden="true" />
+              </span>
+              <span>
+                <strong>
+                  {title} <Arrow size={14} aria-hidden="true" />
+                </strong>
+                <span class="hint">{desc}</span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    ))
+  }
+  {
+    id === "payments" && (
+      <a class="states" href={states[1]}>
+        <FiMap size={17} /> Other states · Payments and refunds{" "}
+        <FiArrowRight size={15} />
+      </a>
+    )
+  }
+</div>
+<style>
+  .menu-panel {
+    position: absolute;
+    inset: calc(100% + 10px) 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: auto;
+    padding: 22px 14px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 16px 50px #00133638;
+    max-height: calc(100dvh - 120px - env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    overflow: auto;
+    color: #0b234c;
+    text-align: left;
+  }
+  .tax {
+    width: min(840px, 100%);
+    grid-template-columns: 1fr 1fr;
+  }
+  .cluster {
+    padding: 0 8px;
+  }
+  .cluster + .cluster {
+    border-left: 1px solid #dfebf6;
+  }
+  .cluster p {
+    font-size: 11px;
+    letter-spacing: 0.115em;
+    color: #1859a8;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 5px 13px 10px;
+  }
+  .menu-panel a {
+    min-height: 48px;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    border-radius: 14px;
+    padding: 13px;
+    line-height: 1.35;
+  }
+  @media (hover: hover) {
+    .menu-panel a:hover {
+      background: linear-gradient(105deg, #edf4ff, #ecfafa);
+      color: #064bb3;
+    }
+  }
+
+  .menu-panel a:focus-visible {
+    background: linear-gradient(105deg, #edf4ff, #ecfafa);
+    color: #064bb3;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    background: linear-gradient(145deg, #dcf8ff, #e8edff);
+    color: #104d9f;
+    border: 1px solid #d7e9ff;
+    border-radius: 11px;
+  }
+  strong {
+    font-size: 15px;
+    font-weight: 650;
+  }
+  strong :global(svg) {
+    display: inline;
+    vertical-align: -2px;
+    color: #175abe;
+  }
+  .hint {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    color: #49617e;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .services strong {
+    font-size: 18px;
+  }
+  .services .hint {
+    font-size: 14px;
+  }
+  .menu-panel .states {
+    grid-column: 1/-1;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 10px 0;
+    background: #f2f7fe;
+    color: #124993;
+  }
+  @media (min-width: 700px) and (max-width: 999px) {
+    .menu-panel .cluster {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cluster p {
+      grid-column: 1/-1;
+    }
+    .menu-panel.services {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .menu-panel.services .cluster {
+      display: block;
+    }
+  }
+  @media (max-width: 999px) {
+    .menu-panel {
+      position: static;
+      grid-template-columns: 1fr;
+      padding: 4px;
+      max-height: none;
+      overflow: visible;
+      box-shadow: none;
+    }
+    .cluster {
+      padding: 0;
+    }
+    .cluster + .cluster {
+      border: 0;
+    }
+    .cluster p {
+      margin: 15px 9px 4px;
+    }
+    .menu-panel a {
+      padding: 10px 7px;
+      gap: 10px;
+    }
+    .tile {
+      width: 34px;
+      height: 34px;
+    }
+    .menu-panel .states {
+      margin: 6px 0;
+      font-size: 13px;
+    }
+  }
+</style>

@@ -1,141 +1,213 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { taxUpdates } from "../../data/taxUpdates";
 ---
 
 <Layout title="2026 and 2027 tax updates">
   <article class="guide handbook">
-    <small>Tax Center</small><h1>Federal and Kentucky tax updates</h1>
+    <small>Tax Center</small>
+    <h1>Federal and Kentucky tax updates</h1>
     <p>
-      Choose the tax year the change applies to. If you’re filing a 2026 return
-      in 2027, start with 2026.
+      Choose the year you earned the income. If you’re preparing your individual
+      return in early 2027, start with tax year 2026.
     </p>
-    <div class="jump">
-      <a href="#year-2026">2026 changes</a><a href="#year-2027">2027 changes</a
-      ><a href="#scholarships">Scholarships for local students</a>
-    </div>
-    <section id="year-2026">
-      <h2>What’s new in 2026?</h2>
-      <a class="entry" href="https://www.irs.gov/taxtopics/tc506"
-         target="_blank" rel="noopener noreferrer"><small>Internal Revenue Service</small><strong
-          >Charitable gifts without itemizing ↗</strong
-        >
-        <p>
-          Beginning in tax year 2026, the IRS says people who take the standard
-          deduction may also deduct qualifying cash gifts to certain charities.
-          The limit is $1,000, or <b>$2,000 for joint filers</b>. This deduction
-          reduces taxable income.
-        </p></a
-      >
-      <a
-        class="entry"
-        href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
-         target="_blank" rel="noopener noreferrer"><small>Internal Revenue Service</small><strong
-          >2026 standard deduction ↗</strong
-        ><p>
-          The IRS lists $16,100 for single filers and married individuals filing
-          separately, $32,200 for joint filers and $24,150 for heads of
-          household.
-        </p></a
-      >
-      <a
-        class="entry"
-        href="https://www.irs.gov/tax-professionals/standard-mileage-rates"
-         target="_blank" rel="noopener noreferrer"><small>Internal Revenue Service</small><strong
-          >Business mileage changed on July 1 ↗</strong
-        ><p>
-          The IRS business rate was 72.5 cents per mile from January through
-          June and 76 cents from July through December. Separate mileage records
-          by date when using these rates.
-        </p></a
-      >
-      <p>
-        <a href="/resources/current-tax-facts"
-          >See the full 2026 federal tax tables →</a>
-      </p>
-    </section>
-    <section id="year-2027">
-      <h2>What’s new in 2027?</h2>
-      <div class="note" id="scholarships">
-        <article class="entry">
-          <small>Internal Revenue Service</small><strong
-            >Federal Scholarship Tax Credit</strong
-          >
-          <p>
-            Starting January 1, 2027, the IRS says eligible donors who give cash
-            to an approved scholarship granting organization (SGO) may qualify
-            for a nonrefundable federal tax credit of <b
-              >up to $1,700 per donor</b
-            >. A couple filing jointly could qualify for up to $3,400 if both
-            spouses qualify.
+    <nav class="years" aria-label="Choose a tax year" id="tax-years">
+      {
+        taxUpdates.map(({ year }) => (
+          <a href={"#year-" + year}>
+            <>
+              <strong>Tax year {year}</strong>
+              <span>Usually filed in {year + 1}</span>
+            </>
+          </a>
+        ))
+      }
+    </nav>
+    {
+      taxUpdates.map(({ year, subjects, facts }) => (
+        <section id={"year-" + year}>
+          <h2>What’s new for {year}?</h2>
+          <p class="filing">
+            Most individuals file their {year} return in {year + 1}.
           </p>
+          <nav class="topics" aria-label={year + " subjects"}>
+            {subjects.map(({ id, name }) => (
+              <a href={"#" + id}>{name} ↓</a>
+            ))}
+          </nav>
           <p>
-            <b>Want to support local students?</b> Ask your school district which
-            SGO serves your area. Confirm the organization is approved on the date
-            you give and ask how it supports local K–12 students. A gift directly
-            to a school does not automatically qualify.
+            <a href={facts}>See the {year} federal tax tables →</a>
           </p>
-          <p>
-            <a
-              href="https://www.irs.gov/credits-deductions/individuals/federal-scholarship-tax-credit-fstc-for-individuals"
-               target="_blank" rel="noopener noreferrer">IRS eligibility and donation records ↗</a
-            >
-          </p>
-        </article>
-        <p>
-          The IRS instructs donors to tell the SGO the gift is a Section 25F
-          contribution. Each spouse claiming the credit needs a separate written
-          acknowledgment with a donor number. Keep it for Form 8525.
-        </p>
-        <p>
-          <a
-            href="https://www.sos.ky.gov/bus/Pages/Federal-Scholarship-Tax-Credit-Program.aspx"
-             target="_blank" rel="noopener noreferrer">Kentucky Secretary of State · Scholarship program ↗</a>
-        </p>
-        <p>
-          <a
-            href="https://www.irs.gov/government-entities/federal-state-local-governments/federal-scholarship-tax-credit-fstc-participating-states"
-             target="_blank" rel="noopener noreferrer">IRS · Participating states ↗</a>
-        </p>
-      </div>
-      <a
-        class="entry"
-        href="https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2027-Standard-Deduction.aspx"
-         target="_blank" rel="noopener noreferrer"><small>Kentucky Department of Revenue</small><strong
-          >Kentucky standard deduction ↗</strong
-        ><p>
-          Kentucky DOR reports a $110 increase, bringing the 2027 standard
-          deduction to $3,470.
-        </p></a
-      >
-      <a class="entry" href="https://www.irs.gov/irb/2026-25_irb"
-         target="_blank" rel="noopener noreferrer"><small>Internal Revenue Service</small><strong
-          >Health savings accounts ↗</strong
-        ><p>
-          The IRS lists 2027 base HSA limits of $4,500 for self-only coverage
-          and $9,000 for family coverage.
-        </p></a
-      >
-      <a
-        class="entry"
-        href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
-         target="_blank" rel="noopener noreferrer"><small>Internal Revenue Service</small><strong
-          >2027 federal standard deduction ↗</strong
-        ><p>
-          The IRS announced $16,600 for single filers and married individuals
-          filing separately, $33,200 for joint filers and $24,925 for heads of
-          household.
-        </p></a
-      >
-      <a
-        class="entry"
-        href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
-         target="_blank" rel="noopener noreferrer"><small>Internal Revenue Service</small><strong
-          >Retirement contributions ↗</strong
-        ><p>
-          The IRS raised the base employee 401(k) contribution limit to $25,500
-          for 2027. The base IRA contribution limit stays at $7,500.
-        </p></a
-      >
-    </section>
-  </article></Layout
->
+          {subjects.map(({ id, name, entries }) => (
+            <div class="subject" id={id}>
+              <div class="subject-title">
+                <h3>
+                  <span>{year}</span> {name}
+                </h3>
+                <a href={"#year-" + year}>Topics ↑</a>
+              </div>
+              {entries.map((entry) => (
+                <article
+                  class="entry"
+                  id={"id" in entry ? entry.id : undefined}
+                >
+                  <h4>{entry.title}</h4>
+                  <p>{entry.description}</p>
+                  <a
+                    href={entry.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={entry.agency + " guidance on " + entry.title}
+                  >
+                    {entry.agency} ↗
+                  </a>
+                  {entry.title === "Paper checks and electronic payments" && (
+                    <a class="payment-guide" href="/resources/payments">
+                      Compare payment options →
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          ))}
+          <a href="#tax-years">Choose a tax year ↑</a>
+        </section>
+      ))
+    }
+  </article>
+</Layout>
+<style>
+  .years {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .handbook .years a {
+    display: grid;
+    gap: 3px;
+    background: #eff6ff;
+    border-radius: 16px;
+    text-decoration: none;
+    padding: 16px 20px;
+    border: 1px solid #d9e7fa;
+  }
+  .years strong {
+    font-size: 20px;
+  }
+  .years span {
+    font-size: 15px;
+    color: #415875;
+    font-weight: 500;
+  }
+  .handbook .years a:hover,
+  .handbook .years a:focus-visible {
+    background: #dcecff;
+    border-color: #83b0ef;
+  }
+  .handbook h2 {
+    margin-bottom: 6px;
+  }
+  .handbook .filing {
+    margin: 0 0 18px;
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .handbook .topics a {
+    background: #edf5ff;
+    text-decoration: none;
+    border-radius: 26px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .handbook .topics a:hover,
+  .handbook .topics a:focus-visible {
+    background: #114aa9;
+    color: white;
+  }
+  .handbook [id] {
+    scroll-margin-top: 115px;
+  }
+  .subject {
+    margin: 32px 0;
+  }
+  .subject-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid #adccef;
+    padding-bottom: 8px;
+  }
+  .subject-title h3 {
+    margin: 0;
+    color: #0c2752;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  .subject-title span {
+    color: #1756b1;
+    font-size: 15px;
+    margin-right: 6px;
+  }
+  .subject-title a {
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 12px 0;
+  }
+  .entry h4 {
+    font-weight: 650;
+    font-size: 19px;
+    line-height: 1.35;
+    color: #102449;
+  }
+  .handbook .entry p {
+    margin: 6px 0;
+    max-width: 76ch;
+  }
+  .entry a {
+    display: inline-block;
+    font-size: 14px;
+    padding: 6px 0;
+    margin-right: 20px;
+  }
+  @media (max-width: 370px) {
+    .handbook .years { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .years {
+      gap: 6px;
+    }
+    .handbook .years a {
+      padding: 12px 9px;
+    }
+    .years strong {
+      font-size: 16px;
+    }
+    .years span {
+      font-size: 13px;
+    }
+    .topics {
+      display: grid;
+      gap: 6px;
+    }
+    .subject-title span {
+      display: block;
+    }
+    .subject-title h3 {
+      font-size: 20px;
+    }
+    .handbook .entry p {
+      font-size: 16px;
+    }
+    .entry a {
+      min-height: 44px;
+      padding: 11px 0;
+    }
+  }
+</style>

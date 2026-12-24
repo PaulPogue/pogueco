@@ -1,0 +1,100 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CurrentTaxFacts from "../../components/resources/CurrentTaxFacts.astro";
+import { taxFacts2026 } from "../../data/taxFacts2026.js";
+import { taxFacts2027 } from "../../data/taxFacts2027.js";
+export function getStaticPaths() {
+  return [taxFacts2026, taxFacts2027].map((facts) => ({
+    params: { year: String(facts.year) },
+    props: { facts },
+  }));
+}
+const { facts } = Astro.props;
+---
+
+<Layout title={facts.year + " Federal Tax Facts · Ledger preview"} preview>
+  <div id="paper-preview" class="ledger">
+    <CurrentTaxFacts facts={facts} />
+    <div class="compare" role="group" aria-label="Compare page backgrounds">
+      <button type="button" aria-pressed="false">Current</button>
+      <button type="button" aria-pressed="true">Ledger</button>
+    </div>
+  </div>
+</Layout>
+<script>
+  const preview = document.querySelector<HTMLElement>("#paper-preview")!;
+  const buttons =
+    preview.querySelectorAll<HTMLButtonElement>(".compare button");
+  const years = preview.querySelectorAll<HTMLAnchorElement>(".year-choice a");
+  function showPaper(ledger: boolean) {
+    preview.classList.toggle("ledger", ledger);
+    buttons.forEach((button, index) =>
+      button.setAttribute("aria-pressed", String(ledger === (index === 1))),
+    );
+    years.forEach((link) => {
+      link.pathname = "/ledger-preview/" + link.textContent!.trim();
+      link.search = ledger ? "" : "?paper=current";
+    });
+    const url = new URL(location.href);
+    if (ledger) url.searchParams.delete("paper");
+    else url.searchParams.set("paper", "current");
+    history.replaceState(history.state, "", url);
+  }
+  buttons.forEach(
+    (button, index) => (button.onclick = () => showPaper(index === 1)),
+  );
+  showPaper(new URLSearchParams(location.search).get("paper") !== "current");
+</script>
+<style>
+  .compare {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    right: 4%;
+    display: flex;
+    gap: 3px;
+    background: #fff;
+    padding: 4px;
+    border-radius: 40px;
+    box-shadow: 0 5px 24px #03183e36;
+    border: 1px solid #cddff4;
+    z-index: 16;
+    font-size: 14px;
+    font-weight: 600;
+    color: #103571;
+  }
+  .compare button {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+  .compare button[aria-pressed="true"] {
+    background: #114aa9;
+    color: white;
+  }
+  @media screen {
+    :global(.interior #content:has(#paper-preview.ledger)::before) { display:none; }
+    :global(.interior #content:has(#paper-preview.ledger)) {
+      --line: #98dcff40;
+      --pair: #98dcff59;
+      --column: clamp(104px, 12vw, 154px);
+      background-image:
+        repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(90deg,
+          transparent 0 22px, var(--pair) 22px 23px,
+          transparent 23px 27px, var(--pair) 27px 28px,
+          transparent 28px calc(var(--column) - 8px),
+          var(--line) calc(var(--column) - 8px) calc(var(--column) - 7px),
+          transparent calc(var(--column) - 7px) var(--column)),
+        linear-gradient(125deg, #040831, #103e88 80%, #3077b1);
+    }
+  }
+  @media (max-width: 560px) {
+    .compare { bottom: calc(62px + env(safe-area-inset-bottom)); }
+  }
+  @media print {
+    .compare {
+      display: none;
+    }
+  }
+</style>

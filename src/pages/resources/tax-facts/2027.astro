@@ -1,0 +1,9 @@
+---
+import { taxFacts2027 } from "../../../data/taxFacts2027.js";
+import Layout from "../../../layouts/Layout.astro";
+import CurrentTaxFacts from "../../../components/resources/CurrentTaxFacts.astro";
+---
+
+<Layout title="2027 federal tax facts">
+  <CurrentTaxFacts facts={taxFacts2027} />
+</Layout>

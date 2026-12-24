@@ -36,7 +36,7 @@ export const menus = [
     name: "Tax Center",
     items: [
       ["IRS sign-in help and video", "/resources/payments#account"],
-      ["2026 federal tax facts", "/resources/current-tax-facts"],
+      ["Federal tax facts", "/resources/current-tax-facts"],
       ["What’s new in 2026?", "/resources/tax-updates#year-2026"],
       ["What’s new in 2027?", "/resources/tax-updates#year-2027"],
       ["Do I need to file?", "/resources/do-i-have-to-file"],
