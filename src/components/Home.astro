@@ -14,29 +14,36 @@ import paymentScene from "../assets/images/washington-franklin-pay.png";
 import { Image } from "astro:assets";
 import { services, account, bank, cards } from "../data/navigation";
 import Layout from "../layouts/Layout.astro";
+const compact = Astro.props.compactHero ?? false;
 ---
 
 <Layout home preview={Astro.url.pathname !== "/"}>
-  <div class="sky">
+  <div class:list={["sky", { compact }]}>
     <div class="ledger" aria-hidden="true"></div>
     <div class="wrap intro">
       <section>
         <small>Greenville, Kentucky</small>
         <h1>Accounting.<br />Tax. <em>Payroll.</em></h1>
         <p>
-          Pogue &amp; Company CPAs provides accounting, tax and payroll services
-          for individuals and businesses.
+          Pogue &amp; Company CPAs, formerly Sullivan &amp; Curry, provides
+          accounting, tax and payroll services for individuals and businesses.
         </p>
-        <span class="former-name">Formerly Sullivan &amp; Curry</span>
+        {!compact && <Fragment>
+        <div class="irs-info">
+          <h2>The IRS is moving toward electronic payments.</h2>
+          <p>While paper checks are still accepted, you can manage your tax account,
+            review payment history and explore electronic payment options online.</p>
+        </div>
         <div class="actions">
           <a href={account} target="_blank" rel="noopener noreferrer">IRS Individual Online Account ↗</a><a
             href="/resources/payments">Explore electronic payment options →</a
           >
         </div><p class="hint">
           <a href="/resources/payments#account"
-            >Need help signing in? See the ID.me steps and video →</a
+            >Need help signing in? See the ID.me steps and video&nbsp;→</a
           >
         </p>
+        </Fragment>}
       </section>
       <div
         class="portrait"
@@ -59,31 +66,46 @@ import Layout from "../layouts/Layout.astro";
       <a href="#refund">Check a refund ↓</a>
     </div>
   </div>
-  <section id="pay" class="wrap spread">
-    <div>
-      <small>Individual tax payments</small><h2>Ways to pay online</h2>
+  <section id="pay" class:list={["wrap spread", { compact }]}>
+    {compact && <div>
+      <small>Managing your taxes online</small>
+        <div class="irs-info">
+          <h2>Electronic Payment Options</h2>
+          <p>The IRS is moving toward electronic payments but still accepts paper checks. Sign in to your IRS account to check your balance and review past payments, or choose a payment method below.</p>
+        </div>
+        <div class="actions">
+          <a href={account} target="_blank" rel="noopener noreferrer">IRS Individual Online Account&nbsp;↗</a><a
+            href="/resources/payments">How to pay online&nbsp;→</a
+          >
+        </div><p class="hint">
+          <a href="/resources/payments#account"
+            >Need help signing in? View the ID.me guide and video&nbsp;→</a
+          >
+        </p>
+    </div>}
+    <div class="methods">
+      {!compact && <Fragment><small>Individual tax payments</small><h2>Ways to pay online</h2></Fragment>}
       <a class="entry" href={bank}
-         target="_blank" rel="noopener noreferrer"><strong>IRS Direct Pay ↗</strong><p>
-          Pay federal taxes from a bank account for free. No IRS sign-in
-          required.
+         target="_blank" rel="noopener noreferrer"><strong>IRS Direct Pay&nbsp;↗</strong><p>
+          Pay federal taxes directly from your bank account. No fee or IRS sign-in required.
         </p></a
       >
       <a class="entry" href={cards}
-         target="_blank" rel="noopener noreferrer"><strong>Federal card and digital wallet payments ↗</strong><p>
-          Compare processing fees on the IRS website.
+         target="_blank" rel="noopener noreferrer"><strong>Cards and digital wallets&nbsp;↗</strong><p>
+          Pay federal taxes by debit card, credit card or digital wallet. Compare fees before you pay.
         </p></a
       >
       <div class="entry">
         <a href="https://epayment.ky.gov/EPAY"
-           target="_blank" rel="noopener noreferrer"><strong>Kentucky ePay ↗</strong></a
+           target="_blank" rel="noopener noreferrer"><strong>Kentucky ePay&nbsp;↗</strong></a
         ><p>
-          Kentucky lists <a
+          Pay a Kentucky tax bill <a
             href="https://revenue.ky.gov/Individual/Pages/Filing-Tips.aspx"
-             target="_blank" rel="noopener noreferrer">bank and card options</a
-          > for bills. For <a
+             target="_blank" rel="noopener noreferrer">by bank transfer or card</a
+          >. For <a
             href="https://revenue.ky.gov/Individual/Pages/Estimated-Individual-Income-Tax-Payments.aspx"
              target="_blank" rel="noopener noreferrer">estimated payments</a
-          >, ePay accepts bank transfers only.
+          >, use a bank transfer.
         </p>
       </div>
     </div>
@@ -224,11 +246,23 @@ import Layout from "../layouts/Layout.astro";
     line-height: 1.6;
     color: #485d78;
   }
-  .former-name {
-    display: block;
-    margin-top: 6px;
-    font-size: 15px;
-    color: #b7dbff;
+  .irs-info {
+    margin-top: 28px;
+    padding-top: 23px;
+    border-top: 1px solid #b8e4ff45;
+    max-width: 545px;
+  }
+  .irs-info h2 {
+    font-size: 18px;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    text-wrap: balance;
+  }
+  .intro section:first-child .irs-info p {
+    font-size: 16px;
+    max-width: 54ch;
+    text-wrap: pretty;
   }
   .intro section:first-child p {
     font-size: 18px;
@@ -239,7 +273,8 @@ import Layout from "../layouts/Layout.astro";
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    margin: 24px 0 14px;
+    margin: 18px 0 12px;
+    row-gap: 2px;
     align-items: center;
   }
   .actions a {
@@ -438,7 +473,7 @@ import Layout from "../layouts/Layout.astro";
     grid-template-columns: 52% 48%;
   }
   .intro > section {
-    padding: 42px 0 78px;
+    padding: 20px 0 56px;
     z-index: 1;
   }
   .portrait {

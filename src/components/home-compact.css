@@ -1,0 +1,37 @@
+.sky.compact .intro .portrait {
+  max-width: 396px;
+  justify-self: center;
+  transform: translateY(36px);
+}
+.sky.compact .wrap.intro > section { padding-block: 20px; }
+#pay.spread.compact {
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px 5%;
+  padding-bottom: 40px;
+}
+#pay.compact .irs-info { margin: 0; padding: 0; border: none; }
+#pay.compact .irs-info h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  margin: 14px 0 18px;
+}
+#pay.compact .actions, #pay.compact .hint { color: #104da9; }
+#pay.compact .actions a:first-child { background: #194ba9; color: white; }
+#pay.compact .hint { font-size: 14px; }
+#pay.compact .hint a:hover { text-decoration: underline; }
+#pay.compact .methods {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 32px;
+}
+#pay.compact .methods strong { text-wrap: balance; }
+@media (max-width: 780px) {
+  .sky.compact .intro .portrait { max-width: 240px; transform: none; }
+  .sky.compact .wrap.intro > section { padding-bottom: 0; }
+  #pay.spread.compact, #pay.compact .methods { grid-template-columns: 1fr; gap: 0; }
+  #pay.compact .methods { grid-row: 3; }
+  #pay.spread.compact { gap: 28px; }
+}
