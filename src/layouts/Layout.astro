@@ -1,4 +1,5 @@
 ---
+import OfficeHours from "../components/OfficeHours.astro";
 import "../styles/global.css";
 import "../styles/interior.css";
 import MenuPanel from "../components/MenuPanel.astro";
@@ -68,19 +69,21 @@ const { title, home = false } = Astro.props;
         <div class="office">
           <div>
             <small>Greenville, Kentucky</small><h2>
-              Pogue &amp; Company CPAs PLLC
+              Pogue &amp; Company<br />CPAs PLLC
             </h2>
             <p class="former-name">Formerly Sullivan &amp; Curry</p>
-            <a class="officeButton" href="/contact">Contact our office →</a
-            >
           </div>
           <div>
-            <small>Office &amp; mail</small><address>
+            <small>Address</small><address>
               1254 US Highway 62 W<br />PO Box 1<br />Greenville, KY 42345
             </address>
           </div>
           <div>
-            <small>Client assistance</small><a href="tel:+12703389290"
+            <small>Office hours</small>
+            <OfficeHours />
+          </div>
+          <div>
+            <small><a href="/contact">Contact <span aria-hidden="true">&rarr;</span></a></small><a href="tel:+12703389290"
               >(270) 338-9290</a
             ><a href="mailto:info@pogue.cpa">info@pogue.cpa</a><a
               href="https://pogue.clientportal.com/#/login"
@@ -307,7 +310,7 @@ const { title, home = false } = Astro.props;
   }
   .office {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1.25fr 1fr;
     gap: 32px;
     padding: 60px 0;
     line-height: 1.65;
@@ -328,14 +331,10 @@ const { title, home = false } = Astro.props;
     width: fit-content;
     padding: 5px 0;
   }
+  .office small a { display: inline; padding: 0; color: inherit; }
   footer a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
-  }
-  .office .officeButton {
-    margin-top: 20px;
-    color: #a4e4ff;
-    font-weight: 600;
   }
   address {
     font-style: normal;
@@ -506,6 +505,9 @@ const { title, home = false } = Astro.props;
       overscroll-behavior: contain;
     }
   }
+  @media (min-width: 781px) and (max-width: 1080px) {
+    .office { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 780px) {
     .office {
       padding: 36px 6px 26px;
@@ -523,9 +525,6 @@ const { title, home = false } = Astro.props;
   @media (max-width: 780px) {
     .office a {
       padding: 9px 0;
-    }
-    .office .officeButton {
-      margin-top: 6px;
     }
     .office small {
       margin-bottom: 6px;

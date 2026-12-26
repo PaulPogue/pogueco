@@ -1,0 +1,49 @@
+---
+import { regularHours, noticeFor } from "../data/officeHours.js";
+---
+<div data-office-hours>
+  <div data-hours-list>
+    {regularHours.map(line => <div>{line}</div>)}
+  </div>
+  <span data-hours-zone hidden={!regularHours.length}>Central Time</span>
+  <div data-hours-notice>{noticeFor(new Date())}</div>
+  <span data-hours-fallback hidden={!!regularHours.length}>
+    Call <a href="tel:+12703389290">(270) 338-9290</a> to confirm hours.
+  </span>
+</div>
+
+<script>
+  import { hoursFor, exceptions, notices, noticeFor } from "../data/officeHours.js";
+
+  function refreshHours() {
+    const now = new Date();
+    const hours = hoursFor(now);
+    document.querySelectorAll("[data-office-hours]").forEach(block => {
+      block.querySelector("[data-hours-notice]")!.textContent = noticeFor(now);
+      const list = block.querySelector("[data-hours-list]")!;
+      list.replaceChildren(...hours.map((line: string) => {
+        const row = document.createElement("div");
+        row.textContent = line;
+        return row;
+      }));
+      block.querySelector<HTMLElement>("[data-hours-zone]")!.hidden = !hours.length;
+      block.querySelector<HTMLElement>("[data-hours-fallback]")!.hidden = !!hours.length;
+    });
+  }
+  if (exceptions.length || notices.length) {
+    refreshHours();
+    window.addEventListener("pageshow", refreshHours);
+    document.addEventListener("visibilitychange", refreshHours);
+    setInterval(refreshHours, 60000);
+  }
+</script>
+<style>
+  [data-office-hours] { line-height: 1.55; font-size: 0.95rem; }
+  [data-hours-notice]:not(:empty) { margin-top: 8px; font-weight: 600; font-size: 0.9rem; }
+  :global(footer) [data-hours-notice]:not(:empty) { color: #92d5ff; margin-top: 16px; text-wrap: balance; }
+  :global(footer) [data-hours-zone] { display: none; }
+  :global(footer) [data-hours-list] :global(div:last-child)::after { content: " CT"; }
+  [data-hours-zone] { font-size: 0.85rem; opacity: .85; }
+  [data-hours-fallback] a { white-space: nowrap; text-decoration: underline; }
+  :global(.contact-detail) [data-office-hours] { color: #52627a; }
+</style>
