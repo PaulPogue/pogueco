@@ -1,6 +1,6 @@
 export const taxFacts2027 = {
   year: 2027,
-  updated: "December 24, 2026",
+  updated: "December 29, 2026",
   sources: {
     inflationAdjustments: {
       url: "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
@@ -27,7 +27,7 @@ export const taxFacts2027 = {
     },
     mileage: {
       label: "IRS — standard mileage rates",
-      url: "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+      url: "https://www.irs.gov/pub/irs-drop/n-27-02.pdf",
     },
   },
   standardDeduction: [
@@ -290,10 +290,10 @@ export const taxFacts2027 = {
     },
   ],
   mileage: [
-    { label: "Business", periods: [{ period: "2027", cents: null }] },
+    { label: "Business", periods: [{ period: "2027", cents: 76.5 }] },
     {
       label: "Medical / qualifying moving",
-      periods: [{ period: "2027", cents: null }],
+      periods: [{ period: "2027", cents: 22.5 }],
     },
     {
       label: "Charitable",
@@ -306,7 +306,7 @@ export const taxFacts2027 = {
     },
   ],
   mileageNote:
-    "As of December 24, 2026, the IRS table lists rates through 2026. Check the IRS source above for 2027 updates. The charitable rate is set by law.",
+    "These rates apply beginning January 1, 2027. The moving rate applies only to qualifying members of the Armed Forces and the intelligence community.",
   estateGift: [
     {
       label: "Estate / lifetime basic exclusion",

@@ -247,6 +247,13 @@ export const taxUpdates = [
         id: "business-2027",
         entries: [
           {
+            agency: "Internal Revenue Service",
+            title: "Standard mileage rates",
+            description:
+              "Beginning January 1, 2027, the IRS standard mileage rate is 76.5 cents per mile for business travel and 22.5 cents for medical travel and qualifying moves. The charitable rate remains 14 cents per mile.",
+            url: "https://www.irs.gov/pub/irs-drop/n-27-02.pdf",
+          },
+          {
             agency: "Social Security Administration",
             title: "Social Security payroll taxes",
             description:
