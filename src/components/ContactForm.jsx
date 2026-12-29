@@ -24,8 +24,8 @@ const ContactForm = () => {
     if (res.success) {
       Swal.fire({
         icon: "success",
-        title: "Message Sent",
-        html: `<p class="swal2-text">Thank you — we’ll be in touch soon.</p>`,
+        title: "Thank you for reaching out!",
+        html: `<p class="swal2-text">We’ve received your message and will be in touch soon.</p>`,
         showConfirmButton: true,
         confirmButtonText: "OK",
         buttonsStyling: false, // let our classes take over
