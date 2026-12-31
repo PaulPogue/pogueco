@@ -1,6 +1,8 @@
+const simpleLimit = 19100;
+
 export const taxFacts2027 = {
   year: 2027,
-  updated: "December 29, 2026",
+  updated: "December 31, 2026",
   sources: {
     inflationAdjustments: {
       url: "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
@@ -167,6 +169,7 @@ export const taxFacts2027 = {
     incomeExamples:
       "Net investment income can include interest, dividends, capital gains, rental and royalty income, and nonqualified annuity income. Wages and most self-employment income are generally excluded.",
   },
+  simpleLimit,
   retirement: [
     {
       label: "401(k), 403(b), governmental 457 deferral",
@@ -192,18 +195,11 @@ export const taxFacts2027 = {
       label: "IRA catch-up — age 50+",
       amount: 1100,
     },
-    {
-      label: "SIMPLE employee contribution — general limit",
-      amount: 17500,
-    },
-    {
-      label: "SIMPLE regular catch-up — age 50+",
-      amount: 4000,
-    },
-    {
-      label: "SIMPLE higher catch-up — ages 60–63",
-      amount: 5250,
-    },
+    { label: "SIMPLE employee contribution — general limit", amount: 17500 },
+    { label: "SIMPLE employee contribution — qualifying plans", amount: simpleLimit },
+    { label: "SIMPLE regular catch-up — age 50+", amount: 4000 },
+    { label: "SIMPLE regular catch-up — qualifying plans, age 50+", amount: 3850 },
+    { label: "SIMPLE catch-up instead of regular — ages 60–63", amount: 5250 },
     {
       label: "SEP maximum contribution",
       amount: 75000,

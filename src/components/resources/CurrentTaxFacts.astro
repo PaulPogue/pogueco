@@ -304,6 +304,30 @@ const percentage = (value) => `${value}%`;
           ))
         }
       </div>
+      {facts.simpleLimit && (
+        <details class="tax-facts__footnote">
+          <summary>Which SIMPLE plans qualify for the {money(facts.simpleLimit)} limit?</summary>
+          <p>
+            For SIMPLE IRAs and SIMPLE 401(k)s, count employees who earned at least $5,000 in {facts.year - 1}.
+            The higher limit generally applies automatically to eligible employers with 25 or fewer
+            such employees. Larger eligible employers must elect it and either match employee
+            contributions up to 4% of pay or contribute 3% of pay for each eligible employee
+            regardless of whether the employee contributes.
+          </p>
+          <p>
+            Prior retirement plans covering substantially the same employees in the three tax years
+            before the SIMPLE plan began can affect eligibility. A two-year grace period may apply
+            when an employer grows beyond 25 employees.
+          </p>
+          <p>
+            Plans with the {money(facts.simpleLimit)} limit have a regular catch-up of $3,850. Under either plan limit,
+            employees who turn 60, 61, 62 or 63 in {facts.year} can contribute $5,250 instead of the regular catch-up.
+            <a href="https://www.irs.gov/pub/irs-drop/n-24-02.pdf" target="_blank" rel="noopener noreferrer">
+              IRS Notice 2024-2, Section E
+            </a>
+          </p>
+        </details>
+      )}
     </section>
 
     <section id="payroll" class="tax-facts__card">

@@ -6,9 +6,11 @@
 //
 // Primary sources only: IRS and Social Security Administration.
 
+const simpleLimit = 18100;
+
 export const taxFacts2026 = {
   year: 2026,
-  updated: "August 8, 2026",
+  updated: "December 31, 2026",
 
   sources: {
     inflationAdjustments: {
@@ -17,7 +19,7 @@ export const taxFacts2026 = {
     },
     retirement: {
       label: "IRS — retirement plan contribution limits",
-      url: "https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions",
+      url: "https://www.irs.gov/pub/irs-drop/n-25-67.pdf#page=2",
     },
     socialSecurity: {
       label: "SSA — contribution and benefit base",
@@ -249,6 +251,7 @@ export const taxFacts2026 = {
     ],
   },
 
+  simpleLimit,
   retirement: [
     { label: "401(k), 403(b), 457 elective deferral", amount: 24500 },
     { label: "401(k), 403(b), 457 catch-up — age 50+", amount: 8000 },
@@ -256,8 +259,11 @@ export const taxFacts2026 = {
     { label: "Defined contribution plan limit", amount: 72000 },
     { label: "IRA contribution limit", amount: 7500 },
     { label: "IRA catch-up — age 50+", amount: 1100 },
-    { label: "SIMPLE employee contribution", amount: 17000 },
-    { label: "SIMPLE catch-up — age 50+", amount: 4000 },
+    { label: "SIMPLE employee contribution — general limit", amount: 17000 },
+    { label: "SIMPLE employee contribution — qualifying plans", amount: simpleLimit },
+    { label: "SIMPLE regular catch-up — age 50+", amount: 4000 },
+    { label: "SIMPLE regular catch-up — qualifying plans, age 50+", amount: 3850 },
+    { label: "SIMPLE catch-up instead of regular — ages 60–63", amount: 5250 },
     { label: "SEP maximum contribution", amount: 72000 },
     { label: "Annual compensation limit", amount: 360000 },
   ],
